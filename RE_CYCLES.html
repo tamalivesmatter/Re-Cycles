@@ -1,423 +1,1089 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RE:CYCLES, tukar botol plastik jadi saldo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RE:CYCLES — Botol bekas jadi saldo</title>
+<meta name="description" content="Setor botol plastik di mesin kampus UN PGRI Kediri. Saldo masuk otomatis, tarik ke DANA, GoPay, atau bank. Satu NPM, satu akun.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d5a38'/%3E%3Ctext x='16' y='24' font-family='Arial Black,sans-serif' font-size='20' text-anchor='middle' fill='%23f2b41d'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F5F9F3;--surface:#fff;--ink:#16301F;--muted:#506A59;--line:#DCE7DA;--g:#23774A;--gd:#17492F;--on-g:#fff;--err:#B3261E;
---mint:#DDF2E3;--sky:#DCEBFA;--sun:#FFF0C9;--peach:#FFE2D3;--lilac:#E8E2F8;
---cg:#2F9E62;--cs:#5B9BE0;--cu:#E2A92B;--cp:#E8845A;--cl:#8E7CD6;
---hd:"Bricolage Grotesque",system-ui,sans-serif;--bd:"Figtree",system-ui,sans-serif;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1A13;--surface:#162A1E;--ink:#E8F2E6;--muted:#A2B9A9;--line:#284434;--g:#62C58D;--gd:#12301F;--on-g:#07150C;--err:#F2B8B5;--mint:#1B3A29;--sky:#1A3047;--sun:#3B3416;--peach:#41281D;--lilac:#2B2646}}
-:root[data-theme="dark"]{--bg:#0E1A13;--surface:#162A1E;--ink:#E8F2E6;--muted:#A2B9A9;--line:#284434;--g:#62C58D;--gd:#12301F;--on-g:#07150C;--err:#F2B8B5;--mint:#1B3A29;--sky:#1A3047;--sun:#3B3416;--peach:#41281D;--lilac:#2B2646}
-html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
-*,*::before,*::after{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--bd)}
-h1,h2,h3{font-family:var(--hd);line-height:1.08;margin:0 0 .5em;letter-spacing:-.015em}
-h1{font-size:clamp(2.5rem,7vw,4.8rem);font-weight:800}
-h2{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:700}
-h3{font-size:1.15rem;font-weight:700}
-p{margin:0 0 1em;max-width:60ch}
-.muted{color:var(--muted)}
-:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-button,[role=tab],.btn,input[type=range]{cursor:pointer}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:8px;min-height:66px;flex-wrap:wrap;padding-block:6px}
-.brand{font:800 1.3rem var(--hd);text-decoration:none;margin-right:auto;color:var(--ink)}
-.brand span{color:var(--cg)}
-nav{display:flex;gap:2px;flex-wrap:wrap}
-nav a,.tbtn{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;font:500 1rem var(--bd);color:var(--muted);text-decoration:none;background:none;border:0}
-nav a:hover,.tbtn:hover{color:var(--ink);background:var(--surface)}
-nav a[aria-current]{color:var(--ink);background:var(--mint);font-weight:600}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border:0;font:600 1rem var(--bd);padding:0 24px;border-radius:12px;background:var(--g);color:var(--on-g);text-decoration:none}
-.btn:hover{filter:brightness(1.1)}.btn:active{transform:translateY(1px)}
-.btn.alt{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-section.view{display:none}section.view.on{display:block}
-.pad{padding:56px 0}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 6px 20px -14px rgba(22,48,31,.35)}
-.card.mint{background:var(--mint)}.card.sky{background:var(--sky)}.card.sun{background:var(--sun)}.card.peach{background:var(--peach)}.card.lilac{background:var(--lilac)}
-.card.mint,.card.sky,.card.sun,.card.peach,.card.lilac{border-color:transparent}
-.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
-.chart{position:relative;height:230px}
-.empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--muted);padding:12px;pointer-events:none}
-/* hero */
-.hero{display:grid;gap:32px;grid-template-columns:1.5fr 1fr;align-items:center;padding:60px 0 44px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
-.art{position:relative;justify-self:center;width:min(100%,250px);padding:30px 0}
-.art::before,.art::after{content:"";position:absolute;border-radius:50%;z-index:0}
-.art::before{width:240px;height:240px;background:var(--sky);left:-70px;top:10px}
-.art::after{width:170px;height:170px;background:var(--sun);right:-50px;bottom:0}
-.art svg{position:relative;z-index:1;width:100%;height:auto;display:block}
-.fill{transform-origin:50% 100%;transform:scaleY(.2);transition:transform .35s}
-.cap{position:absolute;z-index:2;right:-26px;top:38%;width:116px;height:116px;border-radius:50%;background:var(--cu);color:#2A1C00;border:3px dashed #2A1C00;display:grid;place-content:center;text-align:center;font:800 1.45rem/1 var(--hd);transform:rotate(-10deg)}
-.cap small{font:600 .78rem var(--bd);display:block;margin-top:4px}
-/* simulator */
-.sim{background:var(--lilac);border-block:1px solid var(--line)}
-.sim .wrap{display:grid;gap:32px;grid-template-columns:1fr 1.2fr;align-items:center;padding-block:52px}
-.sim input[type=range]{width:100%;accent-color:var(--g);margin:12px 0}
-.sim output{display:block;font:800 clamp(2.4rem,7vw,3.8rem)/1 var(--hd);color:var(--ink)}
-.sim .card{background:var(--surface)}
-/* langkah */
-.tl{position:relative;display:grid;gap:34px;padding-left:64px;margin:28px 0 0;list-style:none}
-.tl::before,.tl .prog{content:"";position:absolute;left:21px;top:0;width:3px;height:100%;background:var(--line)}
-.tl .prog{background:var(--cg);transform-origin:top;transform:scaleY(0)}
-.tl li{position:relative;max-width:520px}
-.tl li:nth-child(even){margin-left:min(18vw,200px)}
-.tl .m{position:absolute;left:-64px;top:0;width:44px;height:44px;border-radius:50%;color:#2A1C00;border:2px dashed #2A1C00;display:grid;place-items:center;font:800 1.05rem var(--hd)}
-.tl li:nth-child(2) .m{background:var(--cs)}.tl li:nth-child(1) .m{background:var(--cg)}.tl li:nth-child(3) .m{background:var(--cu)}.tl li:nth-child(4) .m{background:var(--cp)}
-.tl p{margin:0;color:var(--muted)}
-/* aturan */
-.rules{display:grid;gap:16px;grid-template-columns:repeat(6,1fr)}
-.rules .card{grid-column:span 2}.rules .w{grid-column:span 3}.rules .big{grid-column:span 4}
-.rules b{display:block;font:800 2.3rem/1.1 var(--hd);margin-bottom:6px}
-.rules p{margin:0}
-.days{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.day{min-width:84px;text-align:center;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-weight:600}
-.day.on{background:var(--g);color:var(--on-g);border-color:var(--g)}.day.off{color:var(--muted);background:transparent;border-style:dashed}
-.close{background:linear-gradient(135deg,var(--mint),var(--sky));border-radius:24px;padding:48px 30px;margin:24px 0 56px}
-/* akun */
-.split{display:grid;grid-template-columns:5fr 6fr;min-height:calc(100vh - 68px)}
-.side{background:linear-gradient(160deg,var(--mint),var(--sky) 70%,var(--lilac));padding:52px 40px;display:flex;flex-direction:column;justify-content:center}
-.side ul{padding-left:20px;max-width:44ch;margin:0}.side li{margin-bottom:8px}
-.formcol{padding:48px 40px;display:flex;align-items:center}.formbox{width:100%;max-width:440px}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:8px}
-.tabs button{background:none;border:0;min-height:46px;padding:0 18px;font:600 1rem var(--bd);color:var(--muted)}
-.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--g)}
-label{display:block;font-weight:600;margin:14px 0 6px}
-input[type=text],input[type=password],input[type=number]{width:100%;min-height:46px;font:inherit;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
-.err{color:var(--err);font-size:.92rem;min-height:1.4em;margin:6px 0 0}
-.help{font-size:.9rem;color:var(--muted);margin:4px 0 0}
-.vf{display:flex;gap:14px;align-items:center;padding:18px;border-radius:16px;background:var(--sky);margin:14px 0}
-.spin{width:26px;height:26px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--g);animation:sp .8s linear infinite;flex:none}
-@keyframes sp{to{transform:rotate(360deg)}}
-.vf.ok .spin{animation:none;border-color:var(--g);background:var(--g)}
-/* app */
-.hi{padding:40px 0 8px}
-.saldo b{font:800 clamp(2.2rem,6vw,3.2rem)/1.1 var(--hd);display:block;margin:4px 0 12px}
-.ring{position:relative;width:150px;height:150px;flex:none}
-.ring span{position:absolute;inset:0;display:grid;place-items:center;font:800 1.4rem var(--hd)}
-.row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.stat b{display:block;font:800 1.9rem var(--hd)}
-.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:460px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
-.tag{padding:3px 10px;border-radius:8px;font-size:.88rem;background:var(--mint)}
-.qr{display:grid;place-items:center;background:#fff;border-radius:18px;padding:18px;width:max-content;margin:12px auto}
-.qr img,.qr canvas{display:block}
-.bar2{height:8px;border-radius:99px;background:var(--bg);overflow:hidden;margin:10px 0}
-.bar2 i{display:block;height:100%;width:100%;background:var(--cg);transition:width .25s linear}
-.num{font:800 clamp(2.6rem,8vw,4rem)/1 var(--hd)}
-.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.opt{display:block;border:1.5px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;background:var(--surface);margin:0;font-weight:500}
-.opt:has(input:checked){border-color:var(--g);background:var(--mint);box-shadow:0 0 0 2px var(--g)}
-.opt input{accent-color:var(--g);margin-right:8px}
-.item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.steps{display:flex;gap:6px;margin-top:8px}.steps i{height:6px;flex:1;border-radius:9px;background:var(--line)}.steps i.on{background:var(--cg)}
-.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;max-width:92vw;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
-.toast.on{opacity:1}
-footer{padding:26px 0;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
-@media (max-width:760px){
-.hero,.sim .wrap,.split{grid-template-columns:1fr}.art{width:200px;margin-right:34px}.side,.formcol{padding:32px 20px}.split{min-height:0}.tl li:nth-child(even){margin-left:0}
-.rules{grid-template-columns:1fr}.rules .card,.rules .w,.rules .big{grid-column:auto}
-#navApp{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);justify-content:space-around;flex-wrap:nowrap;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
-#navApp a{flex:1;justify-content:center;padding:0 4px;font-size:.85rem}body.app{padding-bottom:72px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Direction: eco-brutalist campus receipt. Paper stock, ink borders, hard
+   shadows, one loud money colour. Amber means rupiah and nothing else. */
+:root{
+  --paper:#f2edde;
+  --paper-2:#e7dfc9;
+  --paper-3:#fbf8ee;
+  --ink:#101811;
+  --ink-2:#2f3d32;
+  --muted:#576455;
+  --green:#0d5a38;
+  --green-2:#178a52;
+  --amber:#f2b41d;
+  --amber-on-dark:#ffcc4d;
+  --red:#9c2a1d;
+  --line:2px solid var(--ink);
+  --shadow:6px 6px 0 var(--ink);
+  --shadow-sm:3px 3px 0 var(--ink);
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --sans:"Space Grotesk",system-ui,sans-serif;
+  --display:"Anton",Impact,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.005em;margin:0;text-wrap:balance}
+h1{font-size:clamp(3.4rem,9vw,7.4rem)}
+h2{font-size:clamp(2.2rem,4.6vw,3.9rem)}
+h3{font-size:1.15rem;letter-spacing:.02em;line-height:1.1}
+p{margin:0}
+a{color:inherit}
+::selection{background:var(--amber);color:var(--ink)}
+:focus-visible{outline:3px solid var(--green-2);outline-offset:3px}
+.mono{font-family:var(--mono)}
+.wrap{width:min(1220px,100% - 44px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--amber);color:var(--ink);padding:12px 18px;z-index:99;font-family:var(--mono);font-weight:700}
+.skip:focus{left:12px;top:12px}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:50px;padding:12px 22px;border:var(--line);border-radius:0;
+  background:var(--paper-3);color:var(--ink);font:600 1rem/1 var(--sans);
+  text-decoration:none;cursor:pointer;box-shadow:var(--shadow-sm);
+  transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease;
+}
+.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn-primary{background:var(--green);color:var(--paper);border-color:var(--ink)}
+.btn-primary:hover{background:var(--green-2)}
+.btn-amber{background:var(--amber);color:var(--ink)}
+.btn-block{width:100%}
+.btn .arr{font-family:var(--mono);font-weight:700}
+
+/* Header + ticker */
+header{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:var(--line)}
+.nav{display:flex;align-items:center;gap:20px;min-height:66px}
+.logo{
+  display:flex;align-items:baseline;gap:8px;font-family:var(--display);
+  font-size:1.6rem;letter-spacing:.01em;text-decoration:none;line-height:1;margin-right:auto;
+}
+.logo .dot{width:12px;height:12px;background:var(--amber);border:2px solid var(--ink);display:inline-block}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{
+  font:500 .72rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;
+  text-decoration:none;padding:10px 11px;border:2px solid transparent;
+}
+.nav-links a:hover{border-color:var(--ink);background:var(--paper-3)}
+.nav .btn{min-height:42px;padding:10px 16px;font-size:.9rem}
+@media (max-width:980px){.nav-links{display:none}}
+@media (max-width:520px){.nav .btn{padding:9px 12px;font-size:.78rem}}
+
+.ticker{border-bottom:var(--line);background:var(--green);color:var(--paper);overflow:hidden}
+.ticker-track{display:flex;width:max-content;animation:slide 34s linear infinite}
+.ticker:hover .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
+.ticker-group{display:flex;align-items:center;padding:9px 0}
+.ticker-group span{
+  font:500 .72rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  margin-right:38px;white-space:nowrap;
+}
+.ticker-group b{color:var(--amber-on-dark);font-weight:700;margin-left:38px}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ticker-track{animation:none}
+  .btn{transition:none}
+}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;border-bottom:var(--line);
+  background-image:
+    linear-gradient(rgba(16,24,17,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(16,24,17,.055) 1px,transparent 1px);
+  background-size:46px 46px;
+}
+.hero-inner{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;padding:64px 0 72px}
+.kicker{font:500 .72rem/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.kicker::before{content:"";display:inline-block;width:34px;height:2px;background:var(--green);vertical-align:middle;margin-right:12px}
+.hero h1{margin:18px 0 0}
+.hero h1 .mark{
+  display:inline-block;background:var(--amber);padding:0 .08em .02em;
+  box-shadow:5px 5px 0 var(--ink);
+}
+.hero-copy > p{margin-top:24px;max-width:34rem;font-size:1.08rem;color:var(--ink-2)}
+.hero-copy > p strong{background:var(--paper-3);box-shadow:inset 0 -.42em 0 var(--paper-2);font-weight:600}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero-note{display:flex;align-items:center;gap:10px;margin-top:22px;font:500 .72rem/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.hero-note .live{width:9px;height:9px;background:var(--green-2);border:2px solid var(--ink);flex:none}
+
+.hero-visual{position:relative;padding-bottom:34px}
+.machine{
+  position:relative;background:var(--green);border:var(--line);box-shadow:8px 8px 0 var(--ink);
+  padding:18px;color:var(--paper);
+}
+.machine-head{display:flex;justify-content:space-between;align-items:center;font:500 .62rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid rgba(242,237,222,.35);padding-bottom:12px}
+.machine-head .on{display:inline-flex;align-items:center;gap:6px}
+.machine-head .on::before{content:"";width:7px;height:7px;background:var(--amber);border-radius:50%}
+.machine-screen{padding:26px 8px 22px;display:grid;place-items:center;border-bottom:1px solid rgba(242,237,222,.35)}
+.machine-screen svg{width:min(190px,52%);height:auto}
+.machine-slot{margin-top:16px;border:2px solid var(--paper);padding:9px 12px;display:flex;justify-content:space-between;align-items:center;font:500 .62rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.machine-slot .bar{width:38%;height:6px;background:var(--ink);box-shadow:0 0 0 1px var(--paper)}
+.machine-foot{padding-top:14px;font:500 .62rem/1.6 var(--mono);letter-spacing:.08em;color:rgba(242,237,222,.75);text-transform:uppercase}
+
+.receipt{
+  position:absolute;right:-6px;bottom:0;width:250px;background:var(--paper-3);
+  border:var(--line);box-shadow:var(--shadow);padding:16px;transform:rotate(3.2deg);z-index:2;
+}
+.receipt::before{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(-2deg);width:76px;height:18px;background:rgba(242,180,29,.7);border:1px solid rgba(16,24,17,.25)}
+.receipt-head{border-bottom:2px dashed var(--ink);padding-bottom:10px;text-align:center}
+.receipt-head strong{font-family:var(--display);font-size:1.5rem;letter-spacing:.02em;display:block;line-height:1}
+.receipt-head span{font:500 .55rem/1.6 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.receipt ul{list-style:none;margin:10px 0 0;padding:0;font:500 .66rem/1.9 var(--mono);text-transform:uppercase}
+.receipt li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted rgba(16,24,17,.35);padding:3px 0}
+.receipt li.total{font-weight:700;border-bottom:2px solid var(--ink);padding-top:8px}
+.receipt .barcode{height:26px;margin-top:12px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px)}
+.receipt .paid{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font:700 .58rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.receipt .paid i{font-style:normal;color:var(--green);border:1.5px solid var(--green);padding:3px 6px;transform:rotate(-4deg)}
+.stamp{
+  position:absolute;left:0;bottom:64px;z-index:3;background:var(--amber);border:var(--line);
+  box-shadow:4px 4px 0 var(--ink);transform:rotate(-7deg);padding:10px 14px;text-align:center;
+  font:700 .7rem/1.15 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+}
+.stamp strong{display:block;font-family:var(--display);font-weight:400;font-size:1.75rem;letter-spacing:.02em}
+
+@media (max-width:980px){
+  .hero-inner{grid-template-columns:1fr;gap:48px;padding-top:48px}
+  .hero-visual{max-width:520px;padding-bottom:44px}
+  .receipt{right:0}
+}
+@media (max-width:560px){
+  .hero-visual{padding-bottom:0}
+  .machine{box-shadow:5px 5px 0 var(--ink)}
+  .receipt{position:static;transform:rotate(1.5deg);width:100%;margin-top:18px;box-shadow:5px 5px 0 var(--ink)}
+  .stamp{bottom:auto;top:46%;left:auto;right:-4px;transform:rotate(6deg)}
+}
+
+/* Shared section furniture */
+section{scroll-margin-top:80px}
+.sec{padding:88px 0;border-bottom:var(--line)}
+.sec-head{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.sec-no{font:500 .7rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--green);padding-bottom:8px}
+.sec-head h2{max-width:18ch}
+.sec-head .sec-note{margin-left:auto;max-width:30ch;font:500 .72rem/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-bottom:6px}
+@media (max-width:700px){.sec{padding:62px 0}.sec-head .sec-note{margin-left:0}}
+
+/* Impact */
+.impact{background:var(--ink);color:var(--paper);border-bottom:var(--line)}
+.impact .wrap{padding:64px 0 58px}
+.impact-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.impact-head h2{color:var(--paper);max-width:16ch}
+.impact-head .mono{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,237,222,.65)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(242,237,222,.3)}
+.stat{padding:26px 24px 6px 0;border-right:1px solid rgba(242,237,222,.3)}
+.stat:last-child{border-right:0}
+.stat .num{display:block;font-family:var(--display);font-size:clamp(2.4rem,4.4vw,3.8rem);line-height:.9;color:var(--amber);letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat .lbl{display:block;margin-top:12px;font:500 .66rem/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(242,237,222,.8)}
+@media (max-width:820px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid rgba(242,237,222,.3)}}
+@media (max-width:460px){.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid rgba(242,237,222,.3);padding:20px 0}.stat:last-child{border-bottom:0}}
+
+/* Equation band */
+.equation{border-bottom:var(--line);background:var(--amber)}
+.equation .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:18px 0;font-family:var(--display);font-size:clamp(1.4rem,3vw,2.1rem);text-transform:uppercase}
+.equation .eq{font-family:var(--mono);font-weight:700;font-size:.7em}
+.equation .eq-note{margin-left:auto;font:500 .68rem/1.5 var(--mono);letter-spacing:.04em;max-width:34ch;text-transform:none;font-family:var(--mono)}
+@media (max-width:700px){.equation .eq-note{margin-left:0}}
+
+/* Calculator */
+.calc{background:var(--paper-2)}
+.calc-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:52px;align-items:center}
+.calc-copy p{margin-top:16px;color:var(--ink-2);max-width:30rem}
+.control{margin-top:30px;border:var(--line);background:var(--paper-3);padding:22px;box-shadow:var(--shadow-sm)}
+.control-label{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font:600 .95rem/1.2 var(--sans)}
+.control-label output{font-family:var(--display);font-size:2rem;line-height:1}
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;width:100%;height:14px;margin:20px 0 4px;
+  background:var(--paper);border:2px solid var(--ink);cursor:pointer;border-radius:0;
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:30px;height:30px;background:var(--green);border:2px solid var(--ink);
+  box-shadow:3px 3px 0 var(--ink);cursor:grab;
+}
+input[type="range"]::-moz-range-thumb{
+  width:26px;height:26px;border-radius:0;background:var(--green);border:2px solid var(--ink);
+  box-shadow:3px 3px 0 var(--ink);cursor:grab;
+}
+.share-line{display:flex;justify-content:space-between;gap:10px;font:500 .62rem/1 var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.calc-amount{margin-top:22px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.calc-amount strong{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,4vw,3.2rem);line-height:.95;letter-spacing:.01em}
+.calc-amount span{font:500 .8rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.calc-note{margin-top:14px;font-size:.95rem;color:var(--ink-2)}
+.calc-methods{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.chip{font:500 .62rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);padding:7px 9px;background:var(--paper)}
+
+.chart-card{background:var(--paper-3);border:var(--line);box-shadow:var(--shadow);padding:20px 20px 16px}
+.chart-legend{display:flex;gap:18px;flex-wrap:wrap;font:500 .64rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.chart-legend .key{display:inline-flex;align-items:center;gap:8px}
+.chart-legend .sw{width:22px;border-top:3px solid var(--green);display:inline-block}
+.chart-legend .sw.dash{border-top:3px dashed var(--amber)}
+.chart-wrap{position:relative;height:310px}
+.chart-fallback{display:none;font:500 .75rem/1.6 var(--mono);padding:20px;border:2px dashed var(--ink)}
+.chart-summary{margin-top:14px;font:500 .7rem/1.6 var(--mono);letter-spacing:.02em;border-top:2px solid var(--ink);padding-top:10px}
+@media (max-width:960px){.calc-grid{grid-template-columns:1fr;gap:40px}.chart-wrap{height:290px}}
+
+/* Steps */
+.steps{list-style:none;margin:0;padding:0;border-top:var(--line)}
+.step{display:grid;grid-template-columns:110px 1fr 1fr;gap:26px;align-items:start;padding:26px 0;border-bottom:1px solid rgba(16,24,17,.25);transition:background-color .15s ease}
+.step:hover{background:var(--paper-3)}
+.step-no{font-family:var(--display);font-size:2.4rem;line-height:.8;color:var(--green)}
+.step h3{font-size:1.5rem;max-width:18ch}
+.step p{color:var(--ink-2);font-size:.98rem;max-width:40ch}
+.step .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.step .tag{font:500 .58rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;border:1.5px solid var(--ink);padding:5px 7px}
+@media (max-width:820px){.step{grid-template-columns:70px 1fr}.step > div{grid-column:2}.step-no{font-size:1.8rem}}
+
+/* SIAKAD */
+.siakad{background:var(--paper-2)}
+.siakad-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.checklist{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;font-size:1rem;color:var(--ink-2)}
+.checklist .tick{flex:none;width:20px;height:20px;margin-top:2px}
+.checklist strong{color:var(--ink);font-weight:600}
+.npm-card{background:var(--paper-3);border:var(--line);box-shadow:8px 8px 0 var(--ink);padding:26px}
+.npm-card .card-kicker{font:500 .62rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.npm-card h3{font-size:1.9rem;margin-top:6px}
+.npm-card .hint{font-size:.9rem;color:var(--muted);margin-top:8px}
+.npm-form{margin-top:20px}
+.npm-form label{display:block;font:500 .66rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.input-row{display:flex;gap:10px}
+.input-row input{
+  flex:1;min-width:0;height:50px;border:var(--line);border-radius:0;background:var(--paper);
+  padding:0 14px;font:500 1rem/1 var(--mono);color:var(--ink);
+}
+.input-row input::placeholder{color:#89907f}
+.input-row .btn{min-height:50px;box-shadow:none;padding:10px 16px;flex:none}
+.input-row .btn:hover{box-shadow:none}
+.field-error{margin-top:8px;font:500 .7rem/1.5 var(--mono);color:var(--red);min-height:1.5em}
+.form-result{margin-top:14px;border-left:4px solid var(--green);background:var(--paper);padding:12px 14px;font:500 .72rem/1.7 var(--mono);display:none}
+.form-result.show{display:block}
+.form-result strong{background:var(--amber);padding:0 3px}
+.fineprint{margin-top:14px;font:500 .6rem/1.6 var(--mono);letter-spacing:.03em;color:var(--muted);text-transform:uppercase}
+@media (max-width:960px){.siakad-grid{grid-template-columns:1fr;gap:40px}}
+@media (max-width:520px){
+  .input-row{flex-direction:column}
+  .npm-card{padding:20px;box-shadow:5px 5px 0 var(--ink)}
+}
+
+/* Withdrawal */
+.pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pay-card{border:var(--line);background:var(--paper-3);padding:22px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.pay-card .label{font:500 .62rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.pay-card .value{font-family:var(--display);font-size:clamp(1.9rem,3vw,2.6rem);line-height:.95;margin-top:10px;letter-spacing:.01em}
+.pay-card p{font-size:.92rem;color:var(--ink-2);margin-top:10px}
+.pay-card .channels{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pay-card .channels .chip{background:var(--paper);border-width:1.5px;padding:6px 8px}
+.pay-note{margin-top:24px;border:2px dashed var(--ink);padding:14px 16px;font:500 .7rem/1.7 var(--mono);letter-spacing:.02em;color:var(--ink-2);background:var(--paper-2)}
+.pay-note strong{background:var(--amber);padding:0 3px}
+@media (max-width:900px){.pay-grid{grid-template-columns:1fr}}
+
+/* Machines */
+.days{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:0 0 26px;padding:0}
+.day{
+  border:var(--line);background:var(--paper-3);min-height:62px;display:grid;place-content:center;
+  text-align:center;padding:8px 4px;font:600 .85rem/1.2 var(--sans);gap:3px;
+}
+.day .note{font:500 .55rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.day.closed{background:transparent;border-style:dashed;color:var(--muted)}
+.day.today{background:var(--green);color:var(--paper);box-shadow:inset 0 0 0 3px var(--amber)}
+.day.today .note{color:#ffd166}
+@media (max-width:620px){.days{grid-template-columns:repeat(4,1fr)}.day{font-size:.72rem;min-height:54px}}
+.machine-list{border-top:var(--line)}
+.machine-row{display:grid;grid-template-columns:1.2fr 1.4fr .9fr auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(16,24,17,.25)}
+.machine-row h3{font-size:1.35rem}
+.machine-row .where{font-size:.9rem;color:var(--muted)}
+.machine-row .hours{font:500 .72rem/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.status{font:700 .6rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--ink);padding:7px 9px;background:var(--paper-3);white-space:nowrap}
+.status.open{background:var(--green);color:var(--paper)}
+.status.closed{background:var(--paper-2);color:var(--muted)}
+@media (max-width:780px){
+  .machine-row{grid-template-columns:1fr auto;gap:6px 16px}
+  .machine-row .where{grid-column:1;grid-row:2}
+  .machine-row .hours{grid-column:1;grid-row:3}
+  .machine-row .status{grid-column:2;grid-row:1}
+}
+
+/* FAQ */
+.faq{border:var(--line);background:var(--paper-3);box-shadow:var(--shadow)}
+.faq details{border-bottom:1px solid rgba(16,24,17,.25)}
+.faq details:last-child{border-bottom:0}
+.faq summary{
+  list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;
+  padding:20px 22px;font-weight:600;font-size:1.02rem;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .plus{font-family:var(--mono);font-weight:700;font-size:1.4rem;line-height:1;color:var(--green);transition:transform .15s ease;flex:none}
+.faq details[open] summary .plus{transform:rotate(45deg)}
+.faq details[open] summary{background:var(--paper-2)}
+.faq .answer{padding:0 22px 22px;color:var(--ink-2);font-size:.97rem;max-width:70ch}
+@media (prefers-reduced-motion:reduce){.faq summary .plus{transition:none}}
+
+/* Final CTA + footer */
+.cta{background:var(--green);color:var(--paper);border-bottom:var(--line)}
+.cta .wrap{padding:78px 0;display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:end}
+.cta h2{color:var(--paper);font-size:clamp(2.6rem,6vw,5rem);max-width:15ch}
+.cta h2 em{font-style:normal;color:var(--amber);text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em}
+.cta-side p{font:500 .8rem/1.7 var(--mono);letter-spacing:.03em;color:rgba(242,237,222,.85);margin-bottom:18px;text-transform:uppercase}
+.cta .btn{box-shadow:5px 5px 0 var(--ink)}
+@media (max-width:860px){.cta .wrap{grid-template-columns:1fr;align-items:start;padding:60px 0}}
+footer{background:var(--paper)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding:44px 0 30px}
+.foot .logo{font-size:2rem;margin:0 0 12px}
+.foot p,.foot a{font-size:.85rem;color:var(--ink-2)}
+.foot a{text-decoration:none;border-bottom:1px solid transparent}
+.foot a:hover{border-color:var(--ink)}
+.foot .col strong{display:block;font:500 .62rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;color:var(--muted)}
+.foot .col p + p{margin-top:6px}
+.foot-bottom{border-top:1px solid rgba(16,24,17,.3);padding:16px 0 22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font:500 .6rem/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:760px){.foot{grid-template-columns:1fr;gap:24px}}
 </style>
 </head>
 <body>
-<header><div class="wrap bar">
-  <a class="brand" href="#beranda" data-go="top">RE<span>:</span>CYCLES</a>
-  <nav id="navPub" aria-label="Menu utama"><a href="#beranda" data-go="cara">Cara kerja</a><a href="#beranda" data-go="aturan">Aturan</a><a href="#beranda" data-go="jadwal">Jadwal</a></nav>
-  <nav id="navApp" aria-label="Menu akun" hidden><a href="#dasbor">Dasbor</a><a href="#setor">Setor</a><a href="#tarik">Tarik</a><a href="#poin">Poin</a><a href="#mesin">Mesin</a></nav>
-  <button class="tbtn" id="theme" type="button">Mode gelap</button>
-  <a class="btn" id="authBtn" href="#akun">Masuk atau daftar</a>
-</div></header>
+<a class="skip" href="#konten">Lewati ke konten</a>
 
-<main>
-<section class="view" id="v-beranda">
-  <div class="wrap hero">
-    <div class="hx">
-      <h1>Botol plastik bekasmu, jadi saldo.</h1>
-      <p class="muted">RE:CYCLES menukar botol plastik dengan uang untuk mahasiswa Universitas Nusantara PGRI Kediri. Setor di mesin kampus, saldo masuk ke akunmu, lalu tarik tunai atau tukar dengan merchandise.</p>
-      <div class="cta"><a class="btn" href="#akun">Daftar dengan NPM</a><a class="btn alt" href="#beranda" data-go="cara">Lihat cara kerja</a></div>
-    </div>
-    <div class="art hx" aria-hidden="true">
-      <svg viewBox="0 0 120 262" width="120" height="262"><defs><clipPath id="bc"><path id="bp" d="M45 30H75V58C75 80 103 88 103 124V232Q103 250 85 250H35Q17 250 17 232V124C17 88 45 80 45 58Z"/></clipPath></defs>
-        <g clip-path="url(#bc)"><rect id="lvl" class="fill" x="0" y="30" width="120" height="220" fill="var(--cg)"/></g>
-        <use href="#bp" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="42" y="10" width="36" height="20" rx="4" fill="var(--cs)"/></svg>
-      <div class="cap">Rp 250<small>per botol</small></div>
-    </div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#atas">RE:CYCLES <span class="dot" aria-hidden="true"></span></a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#dampak">Dampak</a>
+      <a href="#kalkulator">Kalkulator</a>
+      <a href="#cara">Cara kerja</a>
+      <a href="#tarik">Tarik saldo</a>
+      <a href="#mesin">Mesin</a>
+      <a href="#faq">FAQ</a>
+      <a href="login.html">Masuk</a>
+    </nav>
+    <a class="btn btn-primary" href="#daftar">Daftar dengan NPM <span class="arr" aria-hidden="true">→</span></a>
   </div>
+</header>
 
-  <div class="sim"><div class="wrap">
-    <div><h2>Berapa saldomu nanti?</h2><p class="muted">Geser sesuai kebiasaanmu menyetor. Grafik menghitung saldo selama 12 minggu.</p>
-      <label for="n" style="margin-top:0">Botol per minggu: <strong id="nv">20</strong></label>
-      <input type="range" id="n" min="0" max="100" value="20">
-      <output id="rp" aria-live="polite">Rp 5.000</output><p id="pt" class="muted" style="margin-top:8px"></p></div>
-    <div class="card"><div class="chart"><canvas id="sim" role="img" aria-label="Grafik saldo kumulatif selama 12 minggu"></canvas></div></div>
-  </div></div>
-
-  <div class="wrap pad" id="cara">
-    <h2>Dari botol sampai saldo</h2>
-    <ol class="tl" id="tl"><span class="prog" id="prog"></span>
-      <li><span class="m">1</span><h3>Buat akun dengan NPM</h3><p>NPM dicek ke data SIAKAD supaya hanya mahasiswa aktif yang bisa ikut.</p></li>
-      <li><span class="m">2</span><h3>Setor botol di mesin</h3><p>Tunjukkan kode QR dari akunmu ke mesin pada jam kuliah atau jam kerja, Senin sampai Jumat. Khusus botol plastik.</p></li>
-      <li><span class="m">3</span><h3>Saldo masuk otomatis</h3><p>Mesin menghitung botolmu, mengubahnya jadi rupiah, lalu menambahkan poin ke akunmu.</p></li>
-      <li><span class="m">4</span><h3>Tarik atau tukar</h3><p>Pilih salah satu: uang tunai atau merchandise.</p></li>
-    </ol>
-  </div>
-
-  <div class="wrap pad" id="aturan" style="padding-top:8px">
-    <h2>Aturan penukaran</h2>
-    <div class="rules">
-      <div class="card mint big"><b>Rp 250</b><p>untuk setiap botol plastik yang kamu setor.</p></div>
-      <div class="card sky"><h3>Jenis botol</h3><p>Botol plastik saja.</p></div>
-      <div class="card peach w"><h3>Tarik tunai</h3><p>Minimal Rp 20.000.</p></div>
-      <div class="card sun w"><h3>Merchandise</h3><p>Tukar saldo dengan merchandise seperti tumbler. Pilih tunai atau merchandise, tidak bisa keduanya dalam satu penarikan.</p></div>
-      <div class="card lilac big"><h3>Poin</h3><p>Setiap saldo yang terkumpul dikonversi menjadi poin.</p></div>
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-group">
+      <span>Setor botol</span><b>///</b>
+      <span>Saldo masuk otomatis</span><b>///</b>
+      <span>Tarik ke DANA, GoPay, bank</span><b>///</b>
+      <span>Satu NPM satu akun</span><b>///</b>
+      <span>Senin–Jumat</span><b>///</b>
+    </div>
+    <div class="ticker-group">
+      <span>Setor botol</span><b>///</b>
+      <span>Saldo masuk otomatis</span><b>///</b>
+      <span>Tarik ke DANA, GoPay, bank</span><b>///</b>
+      <span>Satu NPM satu akun</span><b>///</b>
+      <span>Senin–Jumat</span><b>///</b>
     </div>
   </div>
+</div>
 
-  <div class="wrap pad" id="jadwal" style="padding-top:8px">
-    <h2>Jadwal mesin</h2>
-    <p class="muted">Mesin beroperasi Senin sampai Jumat, pada jam kuliah dan jam kerja.</p>
-    <div class="days" id="days"></div>
-    <div class="close"><h2>Punya botol plastik di tas?</h2><p>Buat akunmu, lalu setor di mesin.</p><a class="btn" href="#akun">Daftar dengan NPM</a></div>
-  </div>
-</section>
-
-<section class="view" id="v-akun"><div class="split">
-  <div class="side"><h2>Satu akun untuk semua penukaran.</h2>
-    <p>Akun RE:CYCLES untuk mahasiswa aktif Universitas Nusantara PGRI Kediri.</p>
-    <ul><li>NPM dicek ke SIAKAD saat mendaftar.</li><li>Saldo dan poin tercatat di akunmu.</li><li>Tarik tunai minimal Rp 20.000 atau tukar merchandise.</li></ul></div>
-  <div class="formcol"><div class="formbox">
-    <div class="tabs" role="tablist"><button role="tab" id="t-in" aria-selected="true" aria-controls="f-in">Masuk</button><button role="tab" id="t-up" aria-selected="false" aria-controls="f-up">Daftar</button></div>
-    <form id="f-in" role="tabpanel" aria-labelledby="t-in" novalidate>
-      <label for="in-npm">NPM</label><input type="text" id="in-npm" inputmode="numeric" autocomplete="username">
-      <label for="in-pw">Kata sandi</label><input type="password" id="in-pw" autocomplete="current-password">
-      <p class="err" id="in-err" role="alert"></p><button class="btn" style="width:100%">Masuk</button>
-    </form>
-    <form id="f-up" role="tabpanel" aria-labelledby="t-up" novalidate hidden>
-      <p class="help" id="stepno" style="margin:14px 0 0">Langkah 1 dari 3</p>
-      <div class="st" data-s="1">
-        <label for="up-nama">Nama lengkap</label><input type="text" id="up-nama" autocomplete="name">
-        <label for="up-npm">NPM</label><input type="text" id="up-npm" inputmode="numeric" autocomplete="username">
-        <p class="err" id="e1" role="alert"></p><button class="btn" style="width:100%" id="go1" type="button">Lanjut</button>
+<main id="konten">
+  <section class="hero" id="atas">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="kicker">Program daur ulang kampus — UN PGRI Kediri</p>
+        <h1>Botol bekas.<br>Jadi <span class="mark">saldo.</span></h1>
+        <p>Setor botol plastik di mesin kampus, saldo masuk otomatis ke akunmu. Tarik ke <strong>DANA, GoPay, atau bank</strong>, atau tukar dengan merchandise. Khusus mahasiswa aktif.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#daftar">Daftar pakai NPM <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn" href="#kalkulator">Hitung saldoku</a>
+        </div>
+        <p class="hero-note"><span class="live" aria-hidden="true"></span> Mesin beroperasi Senin–Jumat · 3 lokasi</p>
       </div>
-      <div class="st" data-s="2" hidden>
-        <div class="vf" id="vf" aria-live="polite"><div class="spin"></div><div><strong id="vt">Memeriksa NPM di SIAKAD</strong><div class="help" id="vs"></div></div></div>
-        <button class="btn" style="width:100%" id="go2" type="button" disabled>Lanjut</button>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="machine">
+          <div class="machine-head">
+            <span>Unit 01 · Gedung A</span>
+            <span class="on">Online</span>
+          </div>
+          <div class="machine-screen">
+            <svg viewBox="0 0 160 260" role="presentation">
+              <rect x="60" y="4" width="40" height="20" fill="#f2b41d" stroke="#f2edde" stroke-width="3"/>
+              <path d="M62 24h36v24c0 14 22 20 22 42v136a22 22 0 0 1-22 22H62a22 22 0 0 1-22-22V90c0-22 22-28 22-42Z" fill="none" stroke="#f2edde" stroke-width="4"/>
+              <rect x="40" y="192" width="80" height="56" fill="#2f9e63"/>
+              <line x1="40" y1="192" x2="120" y2="192" stroke="#f2edde" stroke-width="2"/>
+              <text x="80" y="226" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="22" fill="#101811">PET</text>
+            </svg>
+          </div>
+          <div class="machine-slot"><span>Masukkan botol</span><span class="bar"></span></div>
+          <div class="machine-foot">Hitung otomatis · Rp250 per botol · +1 poin</div>
+        </div>
+
+        <div class="receipt">
+          <div class="receipt-head"><strong>RE:CYCLES</strong><span>Bukti setor · 09.12.2026</span></div>
+          <ul>
+            <li><span>12 botol</span><span>Rp 3.000</span></li>
+            <li><span>Poin</span><span>+12</span></li>
+            <li class="total"><span>Saldo</span><span>Rp 3.000</span></li>
+          </ul>
+          <div class="barcode"></div>
+          <div class="paid"><span>14:32:08</span><i>Saldo masuk</i></div>
+        </div>
+
+        <div class="stamp"><strong>Rp250</strong>per botol</div>
       </div>
-      <div class="st" data-s="3" hidden>
-        <label for="up-pw">Kata sandi</label><input type="password" id="up-pw" autocomplete="new-password">
-        <p class="help">Minimal 8 karakter.</p>
-        <p class="err" id="e3" role="alert"></p><button class="btn" style="width:100%">Buat akun</button>
+    </div>
+  </section>
+
+  <section class="impact" id="dampak" aria-labelledby="dampak-title">
+    <div class="wrap">
+      <div class="impact-head">
+        <h2 id="dampak-title">Sejauh ini, bareng mahasiswa</h2>
+        <p class="mono">Data contoh · per Desember 2026</p>
       </div>
-    </form>
-  </div></div>
-</div></section>
+      <div class="stats">
+        <div class="stat"><span class="num" data-count="128460">128.460</span><span class="lbl">Botol terkumpul</span></div>
+        <div class="stat"><span class="num" data-count="3212">3.212</span><span class="lbl">Kg plastik dialihkan</span></div>
+        <div class="stat"><span class="num" data-count="32.1" data-decimals="1" data-prefix="Rp " data-suffix=" jt">Rp 32,1 jt</span><span class="lbl">Saldo dibayarkan</span></div>
+        <div class="stat"><span class="num" data-count="1840">1.840</span><span class="lbl">Mahasiswa aktif</span></div>
+      </div>
+    </div>
+  </section>
 
-<section class="view" id="v-dasbor"><div class="wrap">
-  <div class="hi"><h2 id="hi">Halo</h2><p class="muted" id="who"></p></div>
-  <div class="grid g2" style="margin-bottom:16px">
-    <div class="card mint saldo"><span>Saldo</span><b id="saldoV">Rp 0</b>
-      <div class="row"><div class="ring"><canvas id="ring" aria-label="Progres menuju batas tarik tunai"></canvas><span id="ringp">0%</span></div>
-      <div><strong id="ringt"></strong><p class="muted" style="margin:4px 0 12px" id="ringh"></p><a class="btn" href="#setor">Setor botol</a></div></div></div>
-    <div class="card"><h3>Botol per minggu</h3><div class="chart"><canvas id="bar" role="img" aria-label="Grafik batang botol per minggu"></canvas><div class="empty" id="barEmpty" hidden>Belum ada setoran. Grafik terisi setelah setoran pertamamu.</div></div></div>
+  <div class="equation">
+    <div class="wrap">
+      <span>1 botol</span><span class="eq">=</span><span>Rp 250</span><span class="eq">=</span><span>1 poin</span>
+      <span class="eq-note">80 botol = Rp20.000, batas minimal tarik tunai.</span>
+    </div>
   </div>
-  <div class="grid g4" style="margin-bottom:16px">
-    <div class="card sky stat"><b id="s1">0</b><span class="muted">botol terkumpul</span></div>
-    <div class="card sun stat"><b id="s2">0</b><span class="muted">penukaran berhasil</span></div>
-    <div class="card peach stat"><b id="s3">Rp 0</b><span class="muted">sudah ditarik</span></div>
-    <div class="card lilac stat"><b id="s4">0</b><span class="muted">poin</span></div>
-  </div>
-  <div class="card" style="margin-bottom:56px"><h3>Riwayat</h3><div class="scroll"><table><thead><tr><th>Tanggal</th><th>Aktivitas</th><th>Jumlah</th><th>Status</th></tr></thead><tbody id="hist"></tbody></table></div></div>
-</div></section>
 
-<section class="view" id="v-setor"><div class="wrap pad">
-  <h2>Setor botol</h2><p class="muted">Tunjukkan kode ini ke pemindai di mesin. Kode berganti tiap 60 detik.</p>
-  <div class="grid g2">
-    <div class="card sky" style="text-align:center"><div class="qr" id="qr" aria-label="Kode QR setoran"></div>
-      <div class="bar2"><i id="qrbar"></i></div>
-      <p style="margin:0 auto 12px" id="qrt">Berlaku <strong id="qrs">60</strong> detik</p>
-      <button class="btn" id="qrnew" type="button">Perbarui kode</button></div>
-    <div class="card sun"><h3>Sesi setoran</h3>
-      <p class="muted" id="sesst">Menunggu mesin memindai kode.</p>
-      <div class="num" id="sesn">0 botol</div><p class="muted" id="sesr" style="margin-top:6px">Rp 0 akan masuk ke saldomu.</p>
-      <h3 style="margin-top:22px">Botol yang diterima</h3><p>Botol plastik saja.</p></div>
-  </div>
-</div></section>
+  <section class="sec calc" id="kalkulator" aria-labelledby="kalkulator-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">02</span>
+        <h2 id="kalkulator-title">Berapa saldomu nanti?</h2>
+        <p class="sec-note">Geser sesuai kebiasaan setor. Grafik menghitung 12 minggu ke depan.</p>
+      </div>
 
-<section class="view" id="v-tarik"><div class="wrap pad">
-  <h2>Tarik saldo</h2>
-  <p class="muted">Saldo tersedia: <strong id="saldoT"></strong>. Pilih salah satu per penarikan: tunai atau merchandise.</p>
-  <div class="choice" role="radiogroup" aria-label="Bentuk penarikan">
-    <label class="opt"><input type="radio" name="mode" value="cash" checked><strong>Uang tunai</strong><br><span class="muted">Minimal Rp 20.000</span></label>
-    <label class="opt"><input type="radio" name="mode" value="shop"><strong>Merchandise</strong><br><span class="muted">Tumbler dan lainnya</span></label>
-  </div>
-  <div class="card peach" style="margin-top:16px" id="pCash">
-    <label for="amt" style="margin-top:0">Nominal penarikan (Rp)</label>
-    <input type="number" id="amt" min="20000" step="1000" value="20000">
-    <p class="err" id="cashErr" role="alert"></p><button class="btn" id="cashBtn">Ajukan penarikan</button>
-  </div>
-  <div class="card sun" style="margin-top:16px" id="pShop" hidden></div>
-  <div class="card" style="margin:16px 0 56px"><h3>Status penarikan</h3><div id="trk"></div></div>
-</div></section>
+      <div class="calc-grid">
+        <div class="calc-copy">
+          <p>Setiap botol plastik bernilai Rp250. Saldo menumpuk otomatis tiap kali kamu setor, tanpa perlu klaim manual.</p>
 
-<section class="view" id="v-poin"><div class="wrap pad">
-  <h2>Poin</h2>
-  <div class="grid g2">
-    <div class="card lilac"><span>Poin kamu</span><div class="num" id="pv">0</div></div>
-    <div class="card"><h3>Cara kerja poin</h3><p class="muted" style="margin:0">Setiap saldo yang terkumpul dikonversi menjadi poin. Poin bertambah otomatis setiap kali setoranmu masuk.</p></div>
-  </div>
-</div></section>
+          <div class="control">
+            <div class="control-label">
+              <label for="bottles">Botol per minggu</label>
+              <output id="bottleOut" for="bottles">20</output>
+            </div>
+            <input id="bottles" type="range" min="1" max="50" step="1" value="20" aria-describedby="chartSummary">
+            <div class="share-line"><span>1</span><span>50</span></div>
 
-<section class="view" id="v-mesin"><div class="wrap pad">
-  <h2>Mesin</h2>
-  <div class="card mint"><h3 id="mst">Status hari ini</h3><p class="muted" style="margin:0 0 10px" id="msd"></p><div class="days" id="days2" style="margin:0"></div></div>
-  <div class="card" style="margin:16px 0 56px"><h3>Titik mesin</h3><div id="mlist"></div></div>
-</div></section>
+            <div class="calc-amount"><strong id="weeklyAmount">Rp 5.000</strong><span>per minggu</span></div>
+            <p class="calc-note" id="withdrawText">Tarik tunai pertama bisa dilakukan dalam 4 minggu.</p>
+
+            <div class="calc-methods" aria-label="Metode penarikan tersedia">
+              <span class="chip">DANA</span><span class="chip">GoPay</span><span class="chip">Bank</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-legend">
+            <span class="key"><span class="sw" aria-hidden="true"></span> Saldo</span>
+            <span class="key"><span class="sw dash" aria-hidden="true"></span> Batas tarik Rp20.000</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="balanceChart" role="img" aria-label="Grafik saldo 12 minggu. Nilai dihitung dari jumlah botol per minggu."></canvas>
+            <p class="chart-fallback" id="chartFallback">Grafik butuh JavaScript. Ringkasan saldo tetap tersedia di bawah.</p>
+          </div>
+          <p class="chart-summary" id="chartSummary">Dengan 20 botol per minggu, saldo minggu ke-12 mencapai Rp 60.000.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="cara" aria-labelledby="cara-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">03</span>
+        <h2 id="cara-title">Dari botol sampai saldo</h2>
+        <p class="sec-note">Empat langkah, satu akun, tanpa antre di loket.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-no" aria-hidden="true">01</span>
+          <h3>Masukkan NPM dan Email Pribadi</h3>
+          <div>
+            <p>NPM dicek ke data SIAKAD. Hanya mahasiswa aktif yang bisa mendaftar. Satu NPM untuk satu akun.</p>
+            <div class="tags"><span class="tag">NPM aktif</span><span class="tag">Email pribadi</span></div>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step-no" aria-hidden="true">02</span>
+          <h3>Setor botol di mesin</h3>
+          <div>
+            <p>Tunjukkan kode QR dari akunmu ke mesin. Khusus botol plastik PET, dalam kondisi bersih dan tutup dilepas.</p>
+            <div class="tags"><span class="tag">QR pribadi</span><span class="tag">Senin–Jumat</span></div>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step-no" aria-hidden="true">03</span>
+          <h3>Mesin hitung, saldo masuk</h3>
+          <div>
+            <p>Mesin memverifikasi botol, mengubahnya jadi rupiah, lalu menambah saldo dan poin ke akunmu.</p>
+            <div class="tags"><span class="tag">Otomatis</span><span class="tag">Real-time</span></div>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step-no" aria-hidden="true">04</span>
+          <h3>Tarik atau tukar</h3>
+          <div>
+            <p>Pilih tunai ke DANA, GoPay, atau bank, atau tukar poin dengan merchandise. Tidak bisa keduanya dalam satu penarikan.</p>
+            <div class="tags"><span class="tag">Min. Rp20.000</span><span class="tag">1×24 jam</span></div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec siakad" id="daftar" aria-labelledby="siakad-title">
+    <div class="wrap siakad-grid">
+      <div>
+        <p class="sec-no">04</p>
+        <h2 id="siakad-title">Satu NPM, satu akun</h2>
+        <p style="margin-top:16px;max-width:32rem;color:var(--ink-2)">Akun RE:CYCLES terhubung langsung ke identitas kampus. Tidak ada akun ganda, tidak ada saldo yang bisa dipindah tangan.</p>
+        <ul class="checklist">
+          <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="var(--green)" stroke="var(--ink)" stroke-width="2"/><path d="M5 10.5l3 3 7-7" fill="none" stroke="var(--paper)" stroke-width="2.2"/></svg><span><strong>NPM dicek ke SIAKAD.</strong> Status harus aktif, bukan cuti atau lulus.</span></li>
+          <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="var(--green)" stroke="var(--ink)" stroke-width="2"/><path d="M5 10.5l3 3 7-7" fill="none" stroke="var(--paper)" stroke-width="2.2"/></svg><span><strong>Verifikasi kode dikirim ke email pribadi.</strong> Cek inbox dan folder spam setelah daftar.</span></li>
+          <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="var(--green)" stroke="var(--ink)" stroke-width="2"/><path d="M5 10.5l3 3 7-7" fill="none" stroke="var(--paper)" stroke-width="2.2"/></svg><span><strong>Satu NPM, satu akun.</strong> Pendaftaran kedua ditolak otomatis.</span></li>
+          <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="var(--green)" stroke="var(--ink)" stroke-width="2"/><path d="M5 10.5l3 3 7-7" fill="none" stroke="var(--paper)" stroke-width="2.2"/></svg><span><strong>QR pribadi terikat akun.</strong> Setoran tidak bisa dipakai orang lain.</span></li>
+        </ul>
+      </div>
+
+      <div class="npm-card">
+        <p class="card-kicker">Cek cepat · mode demo</p>
+        <h3>NPM kamu terdaftar?</h3>
+        <p class="hint">Masukkan NPM untuk melihat alur verifikasi. Form ini belum terhubung ke SIAKAD asli.</p>
+        <form class="npm-form" id="npmForm" novalidate>
+          <label for="email">Email Pribadi</label>
+          <div class="input-row">
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="60" placeholder="Contoh: ayu.pramesti@gmail.com" aria-describedby="emailHint emailError">
+          </div>
+          <p class="field-error" id="emailError" role="alert"></p>
+          <p class="hint" id="emailHint">Masukkan email yang Anda gunakan untuk verifikasi.</p>
+
+          <label for="npm">Nomor pokok mahasiswa</label>
+          <div class="input-row">
+            <input id="npm" name="npm" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Contoh: 2012345678" aria-describedby="npmHint npmError">
+          </div>
+          <p class="field-error" id="npmError" role="alert"></p>
+          <p class="hint" id="npmHint">8–12 digit angka, tanpa spasi atau titik.</p>
+
+          <button class="btn btn-primary btn-block" type="submit" id="npmSubmit">Cek NPM dan Kirim Verifikasi</button>
+          <div class="form-result" id="npmResult" aria-live="polite"></div>
+
+          <div class="verify-step" id="verifyStep" hidden style="margin-top:16px">
+            <label for="code">Kode verifikasi</label>
+            <div class="input-row">
+              <input id="code" name="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 digit kode" aria-describedby="codeHint codeError">
+            </div>
+            <p class="field-error" id="codeError" role="alert"></p>
+            <p class="hint" id="codeHint">Cek inbox dan folder spam di email pribadi kamu. Mode demo: kode apa saja 6 digit.</p>
+            <button class="btn btn-primary btn-block" type="button" id="verifySubmit">Verifikasi kode</button>
+          </div>
+        </form>
+        <p class="fineprint">Demo prototipe · validasi SIAKAD asli dipasang saat produksi</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tarik" aria-labelledby="tarik-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">05</span>
+        <h2 id="tarik-title">Syarat tarik saldo</h2>
+        <p class="sec-note">Jelas di depan. Tidak ada biaya tersembunyi.</p>
+      </div>
+
+      <div class="pay-grid">
+        <article class="pay-card">
+          <span class="label">Minimal penarikan</span>
+          <span class="value">Rp20.000</span>
+          <p>Setara 80 botol. Saldo di bawah batas tetap tersimpan dan bisa ditambah kapan saja.</p>
+        </article>
+        <article class="pay-card">
+          <span class="label">Metode penarikan</span>
+          <span class="value">3 jalur</span>
+          <p>Tarik ke dompet digital atau rekening bank di Indonesia.</p>
+          <div class="channels"><span class="chip">DANA</span><span class="chip">GoPay</span><span class="chip">Bank Indonesia</span></div>
+        </article>
+        <article class="pay-card">
+          <span class="label">Masa berlaku saldo</span>
+          <span class="value">12 bulan</span>
+          <p>Saldo hangus jika tidak ada aktivitas setor atau tarik selama 12 bulan berturut-turut.</p>
+        </article>
+      </div>
+
+      <p class="pay-note"><strong>Catatan:</strong> penarikan diproses maksimal 1×24 jam kerja. Pilih tunai atau merchandise dalam satu penarikan, tidak bisa keduanya. Ketentuan ini contoh prototipe dan mudah diubah.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="mesin" aria-labelledby="mesin-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">06</span>
+        <h2 id="mesin-title">Jadwal dan lokasi mesin</h2>
+        <p class="sec-note">Senin–Jumat, ikut jam kuliah dan jam kerja.</p>
+      </div>
+
+      <ul class="days" id="days" aria-label="Hari operasional mesin">
+        <li class="day" data-day="1">Senin<span class="note">Buka</span></li>
+        <li class="day" data-day="2">Selasa<span class="note">Buka</span></li>
+        <li class="day" data-day="3">Rabu<span class="note">Buka</span></li>
+        <li class="day" data-day="4">Kamis<span class="note">Buka</span></li>
+        <li class="day" data-day="5">Jumat<span class="note">Buka</span></li>
+        <li class="day closed" data-day="6">Sabtu<span class="note">Tutup</span></li>
+        <li class="day closed" data-day="0">Minggu<span class="note">Tutup</span></li>
+      </ul>
+      <p class="mono" id="todayNote" style="font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:22px"></p>
+
+      <div class="machine-list">
+        <div class="machine-row">
+          <h3>Gedung A</h3>
+          <p class="where">Lobi utama, dekat tangga</p>
+          <p class="hours">07.30–16.00</p>
+          <span class="status open">Buka</span>
+        </div>
+        <div class="machine-row">
+          <h3>Perpustakaan</h3>
+          <p class="where">Lantai 1, samping area baca</p>
+          <p class="hours">08.00–16.00</p>
+          <span class="status open">Buka</span>
+        </div>
+        <div class="machine-row">
+          <h3>Kantin Utama</h3>
+          <p class="where">Area timur, dekat tempat duduk</p>
+          <p class="hours">07.30–15.00</p>
+          <span class="status open">Buka</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">07</span>
+        <h2 id="faq-title">Pertanyaan yang sering muncul</h2>
+        <p class="sec-note">Belum terjawab? Hubungi helpdesk kampus.</p>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>Botol apa saja yang diterima?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer">Botol plastik PET, seperti botol air mineral dan botol minuman ringan. Botol harus bersih, tidak berisi cairan, dan tutupnya dilepas. Gelas plastik, kresek, dan kemasan sachet tidak diterima.</div>
+        </details>
+        <details>
+          <summary>Berapa nilai satu botol?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer">Satu botol plastik bernilai Rp250 dan setara 1 poin. Nilai dihitung otomatis oleh mesin saat setoran diverifikasi.</div>
+        </details>
+        <details>
+          <summary>Kapan saldo masuk ke akun?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer">Langsung setelah mesin selesai menghitung dan memverifikasi setoran. Kalau saldo tidak muncul dalam 1×24 jam, hubungi helpdesk dengan menyertakan waktu dan lokasi setoran.</div>
+        </details>
+        <details>
+          <summary>Bagaimana kalau NPM belum terbaca?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer">Pastikan status mahasiswa aktif di SIAKAD dan NPM ditulis tanpa spasi. Kalau masih gagal, hubungi admin RE:CYCLES untuk sinkronisasi data kampus.</div>
+        </details>
+        <details>
+          <summary>Bisa tarik tunai berapa sering?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer">Tidak ada batas frekuensi, selama saldo memenuhi minimal Rp20.000 per penarikan. Dana dikirim ke DANA, GoPay, atau rekening bank di Indonesia maksimal 1×24 jam kerja.</div>
+        </details>
+        <details>
+          <summary>Apakah bisa tukar merchandise?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer">Bisa. Poin bisa ditukar dengan merchandise kampus seperti tumbler, tote bag, atau kaos. Dalam satu penarikan, pilih tunai atau merchandise, tidak bisa keduanya.</div>
+        </details>
+        <details>
+          <summary>Apakah saldo bisa hangus?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer">Saldo hangus hanya jika tidak ada aktivitas setor atau tarik selama 12 bulan berturut-turut. Setoran sekecil apa pun akan memperpanjang masa aktif saldo.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 id="cta-title">Botol di tas? <em>Jadikan saldo.</em></h2>
+      <div class="cta-side">
+        <p>Daftar sekali, setor kapan saja di tiga mesin kampus.</p>
+        <a class="btn btn-amber" href="#daftar">Mulai dengan NPM <span class="arr" aria-hidden="true">→</span></a>
+        <p style="margin-top:14px"><a href="login.html" style="color:var(--paper);text-decoration:underline">Sudah punya akun? Masuk</a></p>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer><div class="wrap">RE:CYCLES, untuk mahasiswa Universitas Nusantara PGRI Kediri.</div></footer>
-<div class="toast" id="toast" role="status"></div>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#atas">RE:CYCLES <span class="dot" aria-hidden="true"></span></a>
+        <p>Program daur ulang botol plastik untuk mahasiswa Universitas Nusantara PGRI Kediri.</p>
+      </div>
+      <div class="col">
+        <strong>Kontak</strong>
+        <p><a href="mailto:helpdesk@recycles.kampus">helpdesk@recycles.kampus</a></p>
+        <p>Gedung A, lantai 1</p>
+        <p>Senin–Jumat, 08.00–16.00</p>
+      </div>
+      <div class="col">
+        <strong>Halaman</strong>
+        <p><a href="#dampak">Dampak</a></p>
+        <p><a href="#tarik">Syarat tarik saldo</a></p>
+        <p><a href="#faq">FAQ</a></p>
+        <p><a href="login.html">Masuk akun</a></p>
+        <p><a href="app.html">Dashboard demo</a></p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> RE:CYCLES · UN PGRI Kediri</span>
+      <span>Prototipe · statistik dan ketentuan masih contoh</span>
+    </div>
+  </div>
+</footer>
 
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
 <script>
-// Isi dengan data nyata: machines [{nama, lokasi}] dan merch [{nama, harga}].
-const CONFIG={harga:250,minTarik:20000,machines:[],merch:[]};
-const $=s=>document.querySelector(s),rp=n=>"Rp "+n.toLocaleString("id-ID");
-const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const hari=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
-let user=null,dark=matchMedia("(prefers-color-scheme:dark)").matches,charts={},qrT=null,qrEnd=0;
-const blank=()=>({botol:0,tukar:0,ditarik:0,saldo:0,poin:0,minggu:[0,0,0,0,0,0],riwayat:[],penarikan:[]});
-const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove("on"),3200)};
-const hasG=()=>typeof gsap!=="undefined"&&!reduce;
-const cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
-function tween(el,to,fmt){if(!hasG()){el.textContent=fmt(to);return}const o={v:0};gsap.to(o,{v:to,duration:.8,ease:"power2.out",onUpdate:()=>el.textContent=fmt(Math.round(o.v))})}
-function mk(id,cfg){if(typeof Chart==="undefined"){const c=$("#"+id).parentElement;if(!c.dataset.f){c.dataset.f=1;c.insertAdjacentHTML("beforeend",'<div class="empty">Grafik tidak dapat dimuat. Periksa koneksi internetmu.</div>')}return}
-  if(charts[id])charts[id].destroy();charts[id]=new Chart($("#"+id),cfg)}
-const axes=()=>({x:{ticks:{color:cv("--muted")},grid:{display:false}},y:{beginAtZero:true,ticks:{color:cv("--muted"),precision:0},grid:{color:cv("--line")}}});
+(function(){
+  "use strict";
+  function init(){
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fmt = new Intl.NumberFormat("id-ID");
+  const PRICE = 250, MIN_WITHDRAW = 20000, WEEKS = 12;
+  const range = document.getElementById("bottles");
 
-function setTheme(){document.documentElement.dataset.theme=dark?"dark":"light";$("#theme").textContent=dark?"Mode terang":"Mode gelap";drawAll()}
-$("#theme").onclick=()=>{dark=!dark;setTheme()};
+  /* Footer year */
+  document.getElementById("year").textContent = new Date().getFullYear();
 
-function dayChips(el){const t=new Date().getDay();el.innerHTML=[1,2,3,4,5,6,0].map(d=>`<span class="day ${d>=1&&d<=5?"on":"off"}" ${d===t?'aria-current="date"':""}>${hari[d]}${d===t?"<br><small>hari ini</small>":""}</span>`).join("")}
+  /* Today in the schedule */
+  const today = new Date().getDay();
+  const dayEls = document.querySelectorAll("#days .day");
+  let weekdayOpen = false;
+  dayEls.forEach(li => {
+    const isToday = Number(li.dataset.day) === today;
+    li.classList.toggle("today", isToday);
+    if (isToday) {
+      li.setAttribute("aria-current", "date");
+      const note = li.querySelector(".note");
+      if (note) note.textContent = "Hari ini";
+      if (!li.classList.contains("closed")) weekdayOpen = true;
+    }
+  });
+  const todayNote = document.getElementById("todayNote");
+  todayNote.textContent = weekdayOpen
+    ? "Hari ini mesin buka. Jam terakhir masuk 15.30."
+    : "Hari ini mesin tutup. Setor lagi hari Senin.";
 
-const n=$("#n");
-function calc(){const b=+n.value,w=b*CONFIG.harga;$("#nv").textContent=b;tween($("#rp"),w,v=>rp(v)+" per minggu");
-  $("#pt").textContent=b?"Tarik tunai pertama dalam "+Math.ceil(CONFIG.minTarik/w)+" minggu.":"Geser untuk mulai menghitung.";
-  $("#lvl").style.transform="scaleY("+Math.max(b/100,.03)+")";drawSim()}
-function drawSim(){const b=+n.value,L=Array.from({length:12},(_,i)=>"M"+(i+1)),d=L.map((_,i)=>b*CONFIG.harga*(i+1));
-  if(charts.sim){charts.sim.data.datasets[0].data=d;charts.sim.update("none");return}
-  mk("sim",{type:"line",data:{labels:L,datasets:[{label:"Saldo",data:d,borderColor:cv("--cg"),backgroundColor:cv("--mint"),fill:true,tension:.3,pointRadius:0,borderWidth:3},{label:"Batas tarik tunai",data:L.map(()=>CONFIG.minTarik),borderColor:cv("--cu"),borderDash:[6,4],pointRadius:0}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:cv("--muted")}}},scales:{...axes(),y:{...axes().y,suggestedMax:CONFIG.minTarik*1.2,ticks:{color:cv("--muted"),callback:v=>v/1000+"rb"}}}}})}
-n.oninput=calc;
+  /* Calculator + chart */
+  const bottleOut = document.getElementById("bottleOut");
+  const weeklyAmount = document.getElementById("weeklyAmount");
+  const withdrawText = document.getElementById("withdrawText");
+  const chartSummary = document.getElementById("chartSummary");
+  const chartFallback = document.getElementById("chartFallback");
+  const chartEl = document.getElementById("balanceChart");
+  let chart = null;
 
-function weekLabels(){return[5,4,3,2,1,0].map(i=>i?new Date(Date.now()-i*6048e5).toLocaleDateString("id-ID",{day:"numeric",month:"short"}):"Minggu ini")}
-function drawDash(){if(!user||!$("#v-dasbor").classList.contains("on"))return;const d=user.data,m=CONFIG.minTarik,p=Math.min(d.saldo/m,1);
-  $("#ringp").textContent=Math.round(p*100)+"%";
-  $("#ringt").textContent=rp(d.saldo)+" dari "+rp(m);
-  $("#ringh").textContent=d.saldo>=m?"Saldomu sudah cukup untuk tarik tunai.":Math.ceil((m-d.saldo)/CONFIG.harga)+" botol lagi untuk bisa tarik tunai.";
-  mk("ring",{type:"doughnut",data:{datasets:[{data:[p,1-p],backgroundColor:[cv("--cg"),cv("--line")],borderWidth:0}]},options:{cutout:"78%",plugins:{legend:{display:false},tooltip:{enabled:false}}}});
-  mk("bar",{type:"bar",data:{labels:weekLabels(),datasets:[{label:"Botol",data:d.minggu,backgroundColor:cv("--cs"),borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{...axes(),y:{...axes().y,suggestedMax:10}}}});
-  $("#barEmpty").hidden=d.minggu.some(v=>v>0)}
-function drawAll(){charts.sim&&(charts.sim.destroy(),delete charts.sim);if($("#v-beranda").classList.contains("on"))drawSim();drawDash()}
+  const weeklyFor = bottles => bottles * PRICE;
+  const totalsFor = bottles => Array.from({length: WEEKS}, (_, i) => weeklyFor(bottles) * (i + 1));
+  const weeksToCash = weekly => Math.ceil(MIN_WITHDRAW / weekly);
 
-function renderDash(){const d=user.data;$("#hi").textContent="Halo, "+user.nama;$("#who").textContent="NPM "+user.npm;
-  tween($("#saldoV"),d.saldo,rp);tween($("#s1"),d.botol,v=>v);tween($("#s2"),d.tukar,v=>v);tween($("#s3"),d.ditarik,rp);tween($("#s4"),d.poin,v=>v);
-  $("#hist").innerHTML=d.riwayat.length?d.riwayat.map(r=>`<tr><td>${r.tgl}</td><td>${r.ket}</td><td>${rp(r.jml)}</td><td><span class="tag">${r.st}</span></td></tr>`).join(""):`<tr><td colspan="4" class="muted">Belum ada aktivitas. Setor botol pertamamu di mesin.</td></tr>`}
+  function renderText(bottles){
+    const weekly = weeklyFor(bottles);
+    bottleOut.textContent = bottles;
+    weeklyAmount.textContent = "Rp " + fmt.format(weekly);
+    const weeks = weeksToCash(weekly);
+    withdrawText.textContent = weeks <= WEEKS
+      ? `Tarik tunai pertama bisa dilakukan dalam ${weeks} minggu.`
+      : `Belum mencapai Rp20.000 dalam ${WEEKS} minggu. Terus setor.`;
+    chartSummary.textContent = `Dengan ${bottles} botol per minggu, saldo minggu ke-${WEEKS} mencapai Rp ${fmt.format(weekly * WEEKS)}.`;
+    chartEl.setAttribute("aria-label",
+      `Grafik saldo ${WEEKS} minggu untuk ${bottles} botol per minggu, berakhir Rp ${fmt.format(weekly * WEEKS)}.`);
+  }
 
-function renderTarik(){const d=user.data,m=CONFIG.minTarik,low=d.saldo<m;
-  $("#saldoT").textContent=rp(d.saldo);
-  $("#amt").disabled=$("#cashBtn").disabled=low;$("#cashErr").textContent=low?"Saldo belum cukup. Kurang "+rp(m-d.saldo)+" untuk penarikan tunai minimal.":"";
-  $("#pShop").innerHTML=CONFIG.merch.length?CONFIG.merch.map((s,i)=>`<div class="item"><div><strong>${s.nama}</strong><br><span class="muted">${rp(s.harga)}</span></div><button class="btn" data-i="${i}" ${d.saldo<s.harga?"disabled":""}>Tukar</button></div>`).join(""):`<p class="muted" style="margin:0">Belum ada merchandise di katalog.</p>`;
-  const S=["Diajukan","Disetujui","Selesai"];
-  $("#trk").innerHTML=d.penarikan.length?d.penarikan.map(p=>`<div class="item" style="display:block"><div style="display:flex;justify-content:space-between;gap:12px"><strong>${p.jenis} ${rp(p.nominal)}</strong><span class="tag">${S[p.st]}</span></div><div class="steps" aria-hidden="true">${S.map((_,i)=>`<i class="${i<=p.st?"on":""}"></i>`).join("")}</div><span class="help">${p.tgl}</span></div>`).join(""):`<p class="muted" style="margin:6px 0 0">Belum ada penarikan.</p>`}
-const tgl=()=>new Date().toLocaleDateString("id-ID",{day:"numeric",month:"short"});
-$("#pShop").onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;const s=CONFIG.merch[i],d=user.data;d.saldo-=s.harga;d.penarikan.unshift({jenis:s.nama,nominal:s.harga,tgl:tgl(),st:0});renderTarik();toast("Permintaan penukaran diajukan.")};
-document.querySelectorAll("[name=mode]").forEach(r=>r.onchange=()=>{const c=r.value==="cash"&&r.checked;$("#pCash").hidden=!c;$("#pShop").hidden=c});
-$("#cashBtn").onclick=()=>{const a=+$("#amt").value,d=user.data,e=$("#cashErr");
-  if(!a||a<CONFIG.minTarik){e.textContent="Penarikan tunai minimal Rp 20.000.";return}
-  if(a>d.saldo){e.textContent="Nominal melebihi saldo. Saldomu "+rp(d.saldo)+".";return}
-  e.textContent="";d.saldo-=a;d.penarikan.unshift({jenis:"Tunai",nominal:a,tgl:tgl(),st:0});renderTarik();toast("Penarikan "+rp(a)+" diajukan.")};
+  if (window.Chart) {
+    const css = getComputedStyle(document.documentElement);
+    const green = css.getPropertyValue("--green").trim();
+    const amber = css.getPropertyValue("--amber").trim();
+    const ink = css.getPropertyValue("--ink").trim();
+    const muted = css.getPropertyValue("--muted").trim();
 
-function renderMesin(){const t=new Date().getDay(),buka=t>=1&&t<=5;
-  $("#mst").textContent=buka?"Mesin beroperasi hari ini":"Mesin libur hari ini";
-  $("#msd").textContent=buka?"Hari ini "+hari[t]+". Setor pada jam kuliah atau jam kerja.":"Mesin beroperasi Senin sampai Jumat.";
-  $("#mlist").innerHTML=CONFIG.machines.length?CONFIG.machines.map(m=>`<div class="item"><div><strong>${m.nama}</strong><br><span class="muted">${m.lokasi}</span></div></div>`).join(""):`<p class="muted" style="margin:6px 0 0">Belum ada titik mesin terdaftar.</p>`}
+    chart = new Chart(chartEl, {
+      type: "line",
+      data: {
+        labels: Array.from({length: WEEKS}, (_, i) => "M" + (i + 1)),
+        datasets: [
+          {
+            label: "Saldo",
+            data: totalsFor(Number(range.value)),
+            borderColor: green,
+            backgroundColor: "rgba(23,138,82,.14)",
+            borderWidth: 3,
+            fill: true,
+            tension: 0,
+            pointRadius: 0,
+            pointHoverRadius: 5,
+            pointHoverBackgroundColor: green,
+            pointHoverBorderColor: ink,
+            pointHoverBorderWidth: 2
+          },
+          {
+            label: "Batas tarik Rp20.000",
+            data: Array(WEEKS).fill(MIN_WITHDRAW),
+            borderColor: amber,
+            borderWidth: 2,
+            borderDash: [8, 6],
+            pointRadius: 0,
+            pointHoverRadius: 0,
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: reduceMotion ? false : { duration: 260 },
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: ink,
+            titleFont: { family: "JetBrains Mono", size: 11 },
+            bodyFont: { family: "JetBrains Mono", size: 11 },
+            padding: 10,
+            displayColors: false,
+            callbacks: {
+              label: ctx => ctx.datasetIndex === 0
+                ? "Saldo: Rp " + fmt.format(ctx.parsed.y)
+                : "Batas: Rp " + fmt.format(ctx.parsed.y)
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            border: { color: ink },
+            ticks: { color: muted, font: { family: "JetBrains Mono", size: 10 } }
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: "rgba(16,24,17,.12)" },
+            border: { color: ink },
+            ticks: {
+              color: muted,
+              font: { family: "JetBrains Mono", size: 10 },
+              callback: value => (value / 1000) + "rb"
+            }
+          }
+        }
+      }
+    });
+  } else {
+    chartFallback.style.display = "block";
+    chartEl.style.display = "none";
+  }
 
-function newQR(){if(typeof QRCode==="undefined"){$("#qr").textContent="Kode QR gagal dimuat. Periksa koneksi internetmu.";return}
-  $("#qr").innerHTML="";new QRCode($("#qr"),{text:"RECYCLES|"+user.npm+"|"+Date.now(),width:200,height:200,colorDark:"#16301F",colorLight:"#FFFFFF"});
-  qrEnd=Date.now()+60000;clearInterval(qrT);qrT=setInterval(tickQR,250);tickQR()}
-function tickQR(){const s=Math.max(0,Math.ceil((qrEnd-Date.now())/1000));$("#qrbar").style.width=s/60*100+"%";
-  $("#qrt").innerHTML=s?"Berlaku <strong>"+s+"</strong> detik":"Kode kedaluwarsa. Perbarui untuk lanjut.";if(!s)clearInterval(qrT)}
-$("#qrnew").onclick=newQR;
+  function render(bottles){
+    renderText(bottles);
+    if (chart) {
+      chart.data.datasets[0].data = totalsFor(bottles);
+      chart.update();
+    }
+  }
 
-const tab=w=>{const up=w==="up";$("#t-in").setAttribute("aria-selected",!up);$("#t-up").setAttribute("aria-selected",up);$("#f-in").hidden=up;$("#f-up").hidden=!up;if(up)upStep(1)};
-$("#t-in").onclick=()=>tab("in");$("#t-up").onclick=()=>tab("up");
-const upStep=k=>{document.querySelectorAll("#f-up .st").forEach(s=>s.hidden=+s.dataset.s!==k);$("#stepno").textContent="Langkah "+k+" dari 3"};
-const okNpm=v=>/^\d{8,}$/.test(v.trim());
-function enter(npm,nama){user={npm,nama:nama||"Mahasiswa",data:blank()};location.hash="dasbor"}
-$("#f-in").onsubmit=e=>{e.preventDefault();const er=$("#in-err");
-  if(!okNpm($("#in-npm").value))return er.textContent="NPM harus berupa angka, minimal 8 digit.";
-  if(!$("#in-pw").value)return er.textContent="Isi kata sandi.";
-  er.textContent="";enter($("#in-npm").value.trim());toast("Berhasil masuk.")};
-$("#go1").onclick=()=>{const er=$("#e1");
-  if(!$("#up-nama").value.trim())return er.textContent="Isi nama lengkap.";
-  if(!okNpm($("#up-npm").value))return er.textContent="NPM harus berupa angka, minimal 8 digit.";
-  er.textContent="";upStep(2);$("#vf").classList.remove("ok");$("#vt").textContent="Memeriksa NPM di SIAKAD";$("#vs").textContent="";$("#go2").disabled=true;
-  setTimeout(()=>{$("#vf").classList.add("ok");$("#vt").textContent="NPM terverifikasi";$("#vs").textContent="NPM "+$("#up-npm").value.trim()+" tercatat sebagai mahasiswa aktif.";$("#go2").disabled=false},1400)};
-$("#go2").onclick=()=>upStep(3);
-$("#f-up").onsubmit=e=>{e.preventDefault();const er=$("#e3");
-  if($("#up-pw").value.length<8)return er.textContent="Kata sandi minimal 8 karakter.";
-  er.textContent="";enter($("#up-npm").value.trim(),$("#up-nama").value.trim().split(" ")[0]);toast("Akun berhasil dibuat.")};
-$("#authBtn").onclick=e=>{if(user){e.preventDefault();user=null;location.hash="beranda";toast("Kamu sudah keluar.")}};
+  range.addEventListener("input", () => render(Number(range.value)));
+  render(Number(range.value));
 
-let pending=null;
-document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();pending=a.dataset.go;
-  if(location.hash!=="#beranda"&&location.hash!=="")location.hash="beranda";else go()});
-function go(){if(!pending)return;const t=pending==="top"?document.body:document.getElementById(pending);pending=null;t&&t.scrollIntoView({behavior:reduce?"auto":"smooth"})}
+  /* Email & NPM demo validation */
+  const npmForm = document.getElementById("npmForm");
+  const emailInput = document.getElementById("email");
+  const npmInput = document.getElementById("npm");
+  const emailError = document.getElementById("emailError");
+  const npmError = document.getElementById("npmError");
+  const npmResult = document.getElementById("npmResult");
+  const npmSubmit = document.getElementById("npmSubmit");
 
-const pages=["beranda","akun","dasbor","setor","tarik","poin","mesin"],priv=["dasbor","setor","tarik","poin","mesin"];
-function route(){let p=location.hash.slice(1);if(!pages.includes(p))p="beranda";
-  if(priv.includes(p)&&!user){location.hash="akun";return}
-  clearInterval(qrT);
-  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+p));
-  document.querySelectorAll("#navApp a").forEach(a=>a.toggleAttribute("aria-current",a.hash==="#"+p));
-  $("#navPub").hidden=!!user;$("#navApp").hidden=!user;document.body.classList.toggle("app",!!user);
-  $("#authBtn").textContent=user?"Keluar":"Masuk atau daftar";$("#authBtn").hidden=p==="akun"&&!user;
-  if(p==="beranda"){drawSim();dayChips($("#days"))}
-  if(p==="dasbor"){renderDash();drawDash()}
-  if(p==="setor")newQR();
-  if(p==="tarik")renderTarik();
-  if(p==="poin")$("#pv").textContent=user.data.poin;
-  if(p==="mesin"){renderMesin();dayChips($("#days2"))}
-  if(hasG()&&p!=="beranda")gsap.fromTo(".view.on .card",{y:16,opacity:0},{y:0,opacity:1,duration:.45,stagger:.06,clearProps:"all"});
-  if(pending)setTimeout(go,30);else scrollTo(0,0);
-  if(typeof ScrollTrigger!=="undefined")ScrollTrigger.refresh()}
-addEventListener("hashchange",route);
+  function showEmailError(message){
+    emailError.textContent = message;
+    emailInput.setAttribute("aria-invalid", "true");
+    emailInput.focus();
+  }
 
-document.addEventListener("DOMContentLoaded",()=>{
-  if(typeof gsap!=="undefined"&&typeof ScrollTrigger!=="undefined"&&!reduce){
+  function showNpmError(message){
+    npmError.textContent = message;
+    npmInput.setAttribute("aria-invalid", "true");
+    npmInput.focus();
+  }
+
+  function isValidEmail(email){
+    const e = String(email).toLowerCase();
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+  }
+
+  emailInput.addEventListener("input", () => {
+    const val = emailInput.value.trim();
+    if (val && !isValidEmail(val)) {
+      showEmailError("Format email tidak valid. Contoh: nama@domain.com");
+    } else if (val) {
+      emailError.textContent = "";
+      emailInput.removeAttribute("aria-invalid");
+    }
+  });
+
+  npmInput.addEventListener("input", () => {
+    npmInput.value = npmInput.value.replace(/\D/g, "").slice(0, 12);
+    if (npmError.textContent) {
+      npmError.textContent = "";
+      npmInput.removeAttribute("aria-invalid");
+    }
+  });
+
+  npmForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const emailValue = emailInput.value.trim();
+    const npmValue = npmInput.value.trim();
+
+    // Clear previous errors
+    emailError.textContent = "";
+    npmError.textContent = "";
+    emailInput.removeAttribute("aria-invalid");
+    npmInput.removeAttribute("aria-invalid");
+    document.getElementById("verifyStep").hidden = true;
+    document.getElementById("code").value = "";
+    document.getElementById("codeError").textContent = "";
+
+    const errors = [];
+
+    if (!emailValue) {
+      errors.push("Masukkan email pribadi.");
+      showEmailError("Masukkan email pribadi.");
+    } else if (!isValidEmail(emailValue)) {
+      errors.push("Format email tidak valid.");
+      showEmailError("Format email tidak valid.");
+    }
+
+    if (!npmValue) {
+      errors.push("Masukkan NPM.");
+      showNpmError("Masukkan NPM.");
+    } else if (!/^\d{8,12}$/.test(npmValue)) {
+      errors.push("NPM harus 8–12 digit angka.");
+      showNpmError("NPM harus 8–12 digit angka.");
+    }
+
+    if (errors.length > 0) {
+      return;
+    }
+
+    // Simulasi proses verifikasi
+    npmSubmit.disabled = true;
+    npmSubmit.textContent = "Sedang mengirim…";
+
+    window.setTimeout(() => {
+      npmSubmit.disabled = false;
+      npmSubmit.textContent = "Cek NPM dan Kirim Verifikasi";
+
+      // Tampilkan hasil
+      npmResult.innerHTML = "Kode verifikasi telah dikirim ke <strong>" + emailValue + "</strong>. Cek inbox (dan folder spam) Anda.";
+      npmResult.classList.add("show");
+
+      // Buka langkah input kode verifikasi
+      const verifyStep = document.getElementById("verifyStep");
+      verifyStep.hidden = false;
+      document.getElementById("code").focus();
+    }, 600);
+  });
+
+  /* Langkah 2: kode verifikasi */
+  const verifySubmit = document.getElementById("verifySubmit");
+  const codeInput = document.getElementById("code");
+  const codeError = document.getElementById("codeError");
+
+  codeInput.addEventListener("input", () => {
+    codeInput.value = codeInput.value.replace(/\D/g, "").slice(0, 6);
+    if (codeError.textContent) {
+      codeError.textContent = "";
+      codeInput.removeAttribute("aria-invalid");
+    }
+  });
+
+  verifySubmit.addEventListener("click", () => {
+    codeError.textContent = "";
+    codeInput.removeAttribute("aria-invalid");
+
+    const code = codeInput.value.trim();
+    if (!/^\d{6}$/.test(code)) {
+      codeError.textContent = "Kode verifikasi harus 6 digit.";
+      codeInput.setAttribute("aria-invalid", "true");
+      codeInput.focus();
+      return;
+    }
+
+    verifySubmit.disabled = true;
+    verifySubmit.textContent = "Memverifikasi…";
+    window.setTimeout(() => {
+      window.location.href = "app.html";
+    }, 400);
+  });
+
+  /* Motion: reveal + counters, only when GSAP loaded */
+  function startMotion(){
+    if (!window.gsap || !window.ScrollTrigger || reduceMotion) return;
     gsap.registerPlugin(ScrollTrigger);
-    gsap.from(".hx",{y:28,opacity:0,duration:.8,stagger:.18,ease:"power3.out"});
-    gsap.from(".cap",{scale:.6,rotate:-40,duration:.9,delay:.5,ease:"back.out(2)"});
-    gsap.from(".rules .card",{y:24,opacity:0,duration:.6,stagger:.1,scrollTrigger:{trigger:".rules",start:"top 85%"}});
-    gsap.to("#prog",{scaleY:1,ease:"none",scrollTrigger:{trigger:"#tl",start:"top 70%",end:"bottom 60%",scrub:true}});
-  }else $("#prog").style.transform="scaleY(1)";
-  document.documentElement.dataset.theme=dark?"dark":"light";$("#theme").textContent=dark?"Mode terang":"Mode gelap";
-  route();calc();
-});
+
+    gsap.utils.toArray(".reveal").forEach(el => {
+      gsap.from(el, {
+        opacity: 0, y: 16, duration: 0.5, ease: "power2.out",
+        scrollTrigger: { trigger: el, start: "top 88%", toggleActions: "play none none reverse" }
+      });
+    });
+
+    document.querySelectorAll("[data-count]").forEach(el => {
+      const target = parseFloat(el.dataset.count);
+      const decimals = Number(el.dataset.decimals || 0);
+      const prefix = el.dataset.prefix || "";
+      const suffix = el.dataset.suffix || "";
+      const state = { value: 0 };
+      const format = v => prefix + new Intl.NumberFormat("id-ID", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(v) + suffix;
+      el.textContent = format(0);
+      ScrollTrigger.create({
+        trigger: el, start: "top 90%", once: true,
+        onEnter: () => gsap.to(state, {
+          value: target, duration: 1.4, ease: "power2.out",
+          onUpdate: () => { el.textContent = format(state.value); }
+        })
+      });
+    });
+  }
+  window.addEventListener("load", startMotion);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();
 </script>
 </body>
 </html>
