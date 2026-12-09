@@ -1,68 +1,69 @@
-[Uploading README2.md…]()
+[README.md](https://github.com/user-attachments/files/36102117/README.md)
 # RE:CYCLES
 
-Tukar botol plastik bekasmu jadi saldo.
+Prototipe landing page dan dashboard setor botol plastik untuk mahasiswa Universitas Nusantara PGRI Kediri.
 
-RE:CYCLES adalah layanan penukaran botol plastik untuk mahasiswa Universitas Nusantara PGRI Kediri. Setor botolmu di mesin kampus, saldo masuk ke akunmu, lalu tarik tunai atau tukar dengan merchandise. Setiap botol plastik bernilai **Rp 250**.
+## Halaman
 
-## Cara memulai
+| File | Isi |
+|---|---|
+| `index.html` | Landing page publik: hero, statistik dampak, kalkulator saldo, cara kerja, pendaftaran NPM + email pribadi + kode verifikasi + verifikasi SIAKAD, syarat tarik saldo, jadwal mesin, FAQ |
+| `login.html` | Halaman masuk dengan NPM (demo, tanpa backend) |
+| `app.html` | Dashboard transaksi: saldo, QR setor, dampak, riwayat, penarikan saldo |
+| `swiss.css` | Style bersama untuk halaman login dan dashboard |
+| `design-system/re-cycles/MASTER.md` | Token, komponen, dan aturan desain untuk halaman berikutnya |
+| `robots.txt` | Perizinan crawling sederhana |
 
-### 1. Buat akun
-Daftar dengan nama dan **NPM**. NPM dicek ke data kampus supaya layanan ini hanya dipakai mahasiswa aktif. Setelah itu buat kata sandi minimal 8 karakter.
+Semua halaman memakai satu domain dan link relatif. Tidak ada build step.
 
-### 2. Setor botol di mesin
-Buka halaman **Setor** untuk menampilkan kode QR milikmu, lalu tunjukkan ke pemindai di mesin. Mesin akan menghitung botol plastikmu dan mengubahnya menjadi rupiah.
+## Menjalankan lokal
 
-- Kode QR berganti setiap 60 detik. Kalau sudah kedaluwarsa, tekan **Perbarui kode**.
-- Mesin beroperasi **Senin sampai Jumat**, pada jam kuliah dan jam kerja.
-- Hanya **botol plastik** yang diterima.
+```bash
+python3 -m http.server 8000
+```
 
-### 3. Pantau saldomu
-Halaman **Dasbor** menampilkan saldo, jumlah botol yang sudah kamu setor, grafik setoran per minggu, dan riwayat aktivitas. Ada juga progres menuju batas tarik tunai, jadi kamu tahu berapa botol lagi yang dibutuhkan.
+Buka `http://localhost:8000`.
 
-### 4. Tarik atau tukar saldo
-Di halaman **Tarik**, pilih salah satu:
+## Demo
 
-- **Uang tunai**, minimal Rp 20.000.
-- **Merchandise**, seperti tumbler.
+- **Pendaftaran** (`index.html#daftar`): masukkan email pribadi + NPM; verifikasi NPM + SIAKAD disimulasikan; kode verifikasi 6 digit apa saja; kode tidak benar-benar dikirim ke email; redirect ke `app.html`. Tidak terhubung backend.
+- Login menerima NPM 8–12 digit dan password minimal 6 karakter. Data tidak dikirim ke server.
+- Saldo awal Rp47.250, poin 189, dan riwayat contoh disimpan di `localStorage`.
+- Penarikan saldo memotong saldo demo dan menambah transaksi berstatus "Diproses".
+- Tombol **Reset data demo** di footer dashboard mengembalikan data awal.
+- QR pada dashboard hanya ilustrasi dan tidak dapat dipindai.
 
-Dalam satu penarikan kamu hanya bisa memilih salah satu, tunai atau merchandise. Status penarikanmu bisa dipantau di halaman yang sama: Diajukan, Disetujui, lalu Selesai.
+## Deploy
 
-### 5. Kumpulkan poin
-Setiap saldo yang terkumpul dikonversi menjadi poin. Jumlah poinmu bisa dilihat di halaman **Poin**.
+**GitHub Pages**
 
-## Ringkasan aturan
+```bash
+cd /path/ke/folder/ini
+git init
+git branch -M main
+git add index.html login.html app.html swiss.css robots.txt README.md design-system
+git commit -m "Build RE:CYCLES prototype"
+gh repo create recycles --public --source=. --remote=origin --push
+# atau tanpa gh:
+# git remote add origin https://github.com/<user>/recycles.git
+# git push -u origin main
+```
 
-| Hal | Aturan |
-| --- | --- |
-| Nilai botol | Rp 250 per botol |
-| Jenis botol | Botol plastik saja |
-| Siapa yang bisa ikut | Mahasiswa aktif Universitas Nusantara PGRI Kediri |
-| Hari mesin beroperasi | Senin sampai Jumat |
-| Tarik tunai | Minimal Rp 20.000 |
-| Merchandise | Pilih tunai atau merchandise, tidak keduanya sekaligus |
+Di GitHub Pages: Settings → Pages → Source: Deploy from a branch → branch `main`, folder `/ (root)` → Save.
 
-## Pertanyaan yang sering muncul
+Situs: `https://<user>.github.io/<repo>/`. Jika tanpa `gh`, create repo kosong di GitHub dulu; jangan initialize dengan README/license agar push tidak konflik.
 
-**Siapa yang bisa memakai RE:CYCLES?**
-Mahasiswa aktif Universitas Nusantara PGRI Kediri yang mendaftar dengan NPM.
+**Vercel**
 
-**Botol apa saja yang bisa disetor?**
-Botol plastik saja.
+1. Push folder ke repository GitHub.
+2. Import repository di Vercel.
+3. Framework preset: **Other**.
+4. Build command dikosongkan, output directory: root.
+5. Deploy.
 
-**Berapa saldo yang kudapat dari satu botol?**
-Rp 250.
+## Catatan produksi
 
-**Kapan saldoku bisa ditarik tunai?**
-Saat saldomu sudah mencapai Rp 20.000.
-
-**Bisakah menarik tunai sekaligus menukar merchandise?**
-Tidak. Pilih salah satu untuk setiap penarikan.
-
-**Kode QR-ku sudah kedaluwarsa. Bagaimana?**
-Tekan **Perbarui kode** di halaman Setor untuk mendapatkan kode baru.
-
-**Bolehkah menyetor di akhir pekan?**
-Mesin beroperasi Senin sampai Jumat. Halaman **Mesin** menampilkan hari ini mesin buka atau libur.
-
-Selamat menyetor, dan terima kasih sudah ikut mengurangi sampah plastik di kampus.
+- Ganti data statistik, lokasi mesin, email helpdesk, dan ketentuan saldo dengan data asli.
+- Validasi NPM masih demo. Untuk produksi, hubungkan ke API SIAKAD dan backend penarikan.
+- Landing page memakai GSAP + ScrollTrigger dan Chart.js dari CDN. Halaman login dan dashboard tidak memakai dependency JavaScript.
+- Palet: kertas `#f2edde`, hijau `#0d5a38`, amber `#f2b41d` untuk nilai uang.
