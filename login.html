@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk — RE:CYCLES</title>
+<meta name="description" content="Masuk ke akun RE:CYCLES dengan NPM untuk melihat saldo, riwayat setoran, dan menarik saldo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d5a38'/%3E%3Ctext x='16' y='24' font-family='Arial Black,sans-serif' font-size='20' text-anchor='middle' fill='%23f2b41d'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="swiss.css">
+</head>
+<body class="login-page">
+<a class="skip" href="#login-main">Lewati ke formulir masuk</a>
+
+<main class="login-shell">
+  <section class="brand-panel" aria-label="Tentang RE:CYCLES">
+    <a class="app-logo" href="index.html"><span class="dot" aria-hidden="true"></span>RE:CYCLES</a>
+
+    <div class="brand-copy">
+      <p class="eyebrow">Program daur ulang kampus</p>
+      <h1>Botolmu jadi saldo. Saldonya jadi bukti.</h1>
+      <p>Setor botol plastik di mesin kampus, pantau saldo dan poin, lalu tarik ke DANA, GoPay, atau bank.</p>
+      <div class="brand-stats">
+        <div><strong>Rp250</strong><span>per botol</span></div>
+        <div><strong>Rp20.000</strong><span>min. tarik</span></div>
+        <div><strong>3</strong><span>mesin kampus</span></div>
+      </div>
+      <div class="receipt-mini" aria-hidden="true">
+        <div class="row head"><span>Bukti setor</span><span>09.12</span></div>
+        <div class="row"><span>12 botol</span><span>Rp3.000</span></div>
+        <div class="row"><span>Poin</span><span>+12</span></div>
+        <div class="row total"><span>Saldo masuk</span><span>Rp3.000</span></div>
+      </div>
+    </div>
+
+    <p class="eyebrow">Universitas Nusantara PGRI Kediri</p>
+  </section>
+
+  <section class="auth-panel" id="login-main" tabindex="-1">
+    <div class="auth-card">
+      <p class="eyebrow">Masuk akun</p>
+      <h1>Selamat datang kembali</h1>
+      <p>Gunakan NPM yang terdaftar di SIAKAD. Saldo dan riwayat transaksi ada di satu tempat.</p>
+
+      <div class="auth-error" id="authError" role="alert" tabindex="-1" hidden></div>
+
+      <form class="auth-form" id="loginForm" novalidate>
+        <div class="field">
+          <label for="npm">Nomor pokok mahasiswa</label>
+          <input class="input" id="npm" name="npm" type="text" inputmode="numeric" autocomplete="username" maxlength="12" placeholder="Contoh: 2012345678" aria-describedby="npmError">
+          <p class="error" id="npmError" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter" aria-describedby="passwordError">
+          <p class="error" id="passwordError" role="alert"></p>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit" id="loginBtn">Masuk</button>
+      </form>
+
+      <div class="auth-divider"><span>atau</span></div>
+      <a class="btn btn-block" href="app.html">Lihat dashboard demo</a>
+
+      <p class="auth-note">Mode demo: password apa saja, minimal 6 karakter. Data tidak dikirim ke server dan hanya disimpan di browser ini.</p>
+
+      <p class="auth-footer">Belum punya akun? <a href="index.html#daftar">Daftar dengan NPM</a></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  const form = document.getElementById("loginForm");
+  const npm = document.getElementById("npm");
+  const password = document.getElementById("password");
+  const npmError = document.getElementById("npmError");
+  const passwordError = document.getElementById("passwordError");
+  const authError = document.getElementById("authError");
+  const loginBtn = document.getElementById("loginBtn");
+
+  function clearError(input, el){
+    el.textContent = "";
+    input.removeAttribute("aria-invalid");
+  }
+
+  npm.addEventListener("input", () => {
+    npm.value = npm.value.replace(/\D/g, "").slice(0, 12);
+    clearError(npm, npmError);
+  });
+  password.addEventListener("input", () => clearError(password, passwordError));
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    clearError(npm, npmError);
+    clearError(password, passwordError);
+    authError.hidden = true;
+
+    const npmValue = npm.value.trim();
+    const passwordValue = password.value;
+    const invalid = [];
+
+    if (!/^\d{8,12}$/.test(npmValue)) {
+      npmError.textContent = "NPM harus 8–12 digit angka.";
+      npm.setAttribute("aria-invalid", "true");
+      invalid.push(npm);
+    }
+    if (passwordValue.length < 6) {
+      passwordError.textContent = "Password minimal 6 karakter.";
+      password.setAttribute("aria-invalid", "true");
+      invalid.push(password);
+    }
+
+    if (invalid.length) {
+      authError.textContent = "Periksa kembali data masukmu.";
+      authError.hidden = false;
+      authError.focus();
+      invalid[0].focus();
+      return;
+    }
+
+    loginBtn.disabled = true;
+    loginBtn.textContent = "Memeriksa…";
+    try {
+      localStorage.setItem("recycles_user", JSON.stringify({
+        name: "Ayu Pramesti",
+        npm: npmValue
+      }));
+    } catch (error) {
+      /* demo tetap jalan tanpa localStorage */
+    }
+    window.setTimeout(() => { window.location.href = "app.html"; }, 600);
+  });
+})();
+</script>
+</body>
+</html>
