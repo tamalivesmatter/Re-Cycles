@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — RE:CYCLES</title>
+<meta name="description" content="Dashboard RE:CYCLES: saldo, poin, riwayat setoran, dan penarikan ke DANA, GoPay, atau bank.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d5a38'/%3E%3Ctext x='16' y='24' font-family='Arial Black,sans-serif' font-size='20' text-anchor='middle' fill='%23f2b41d'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="swiss.css">
+</head>
+<body>
+<a class="skip" href="#app-main">Lewati ke konten</a>
+
+<header class="app-head">
+  <div class="wrap head-row">
+    <a class="app-logo" href="index.html"><span class="dot" aria-hidden="true"></span>RE:CYCLES</a>
+
+    <nav class="tabs" aria-label="Navigasi akun">
+      <button class="tab" type="button" data-view="dashboard" aria-current="page">Ringkasan</button>
+      <button class="tab" type="button" data-view="history">Riwayat</button>
+      <button class="tab" type="button" data-view="withdraw">Tarik saldo</button>
+    </nav>
+
+    <div class="user-area">
+      <span class="demo-chip">Demo</span>
+      <span class="avatar" id="userAvatar" aria-hidden="true">AP</span>
+      <div>
+        <span class="user-name" id="userName">Ayu Pramesti</span>
+        <span class="user-npm" id="userNpm">2012345678</span>
+      </div>
+      <button class="logout" type="button" id="logoutBtn">Keluar</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap app-main" id="app-main">
+  <!-- Dashboard -->
+  <section class="view" id="view-dashboard" aria-labelledby="dash-title">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Akun mahasiswa</p>
+        <h1 id="dash-title">Ringkasan saldo</h1>
+        <p>Semua setoran dan penarikan tercatat. Simpan struk digital untuk rujukan.</p>
+      </div>
+      <p class="page-date" id="todayLabel"></p>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-left">
+        <section class="card balance-card" aria-labelledby="saldo-title">
+          <p class="eyebrow" id="saldo-title">Saldo aktif</p>
+          <p class="balance num" id="balance">Rp 47.250</p>
+          <p class="balance-sub"><b id="points">189 poin</b> · setara <span id="bottles">189</span> botol plastik</p>
+          <div class="balance-actions">
+            <button class="btn btn-primary" type="button" data-go="withdraw">Tarik saldo</button>
+            <button class="btn" type="button" data-go="history">Lihat riwayat</button>
+          </div>
+          <p class="balance-foot">Minimal tarik Rp20.000 · tanpa biaya admin</p>
+        </section>
+
+        <div class="quick" aria-label="Aksi cepat">
+          <button class="quick-item" type="button" data-go="withdraw">
+            <span class="k">01</span>
+            <span class="t">Tarik saldo</span>
+            <span class="s">DANA, GoPay, atau bank</span>
+          </button>
+          <button class="quick-item" type="button" data-go="history">
+            <span class="k">02</span>
+            <span class="t">Riwayat</span>
+            <span class="s">Setoran dan penarikan</span>
+          </button>
+          <a class="quick-item" href="index.html#cara">
+            <span class="k">03</span>
+            <span class="t">Cara setor</span>
+            <span class="s">Panduan singkat di mesin</span>
+          </a>
+        </div>
+
+        <section class="card" aria-labelledby="recent-title">
+          <div class="card-head">
+            <h2 id="recent-title">Transaksi terakhir</h2>
+            <button class="linkish" type="button" data-go="history">Semua</button>
+          </div>
+          <ul class="tx-list" id="recentList"></ul>
+        </section>
+      </div>
+
+      <aside class="dash-right">
+        <section class="qr-card" aria-labelledby="qr-title">
+          <p class="eyebrow">Kode setor</p>
+          <h2 id="qr-title">Tunjukkan ke mesin</h2>
+          <div class="qr-frame">
+            <svg id="qrCode" viewBox="0 0 21 21" role="img" aria-label="Kode QR setor contoh. Tidak dapat dipindai."></svg>
+          </div>
+          <p>QR pribadi. Jangan bagikan kode ini ke orang lain.</p>
+        </section>
+
+        <section class="card impact-mini" aria-labelledby="impact-title">
+          <div class="card-head">
+            <h2 id="impact-title">Dampakmu</h2>
+            <span class="eyebrow">Sejak bergabung</span>
+          </div>
+          <p>Kamu sudah mengalihkan <strong id="impactKg">4,7 kg</strong> plastik dari aliran sampah.</p>
+          <div class="impact-stats">
+            <div><strong id="impactBottles">189</strong><span>Botol</span></div>
+            <div><strong>12×</strong><span>Setoran</span></div>
+            <div><strong>189</strong><span>Poin</span></div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="machine-title">
+          <div class="card-head">
+            <h2 id="machine-title">Mesin kampus</h2>
+            <a class="linkish" href="index.html#mesin">Jadwal</a>
+          </div>
+          <ul class="mini-list">
+            <li><span><span class="place">Gedung A</span><span class="hours">07.30–16.00</span></span><span class="mini-status"><span class="open-dot" aria-hidden="true"></span>Buka</span></li>
+            <li><span><span class="place">Perpustakaan</span><span class="hours">08.00–16.00</span></span><span class="mini-status"><span class="open-dot" aria-hidden="true"></span>Buka</span></li>
+            <li><span><span class="place">Kantin Utama</span><span class="hours">07.30–15.00</span></span><span class="mini-status"><span class="open-dot" aria-hidden="true"></span>Buka</span></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- History -->
+  <section class="view" id="view-history" aria-labelledby="history-title" hidden>
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Catatan akun</p>
+        <h1 id="history-title">Riwayat transaksi</h1>
+        <p>Setoran botol, penarikan saldo, dan bonus kampanye dalam satu daftar.</p>
+      </div>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter transaksi">
+      <button class="filter" type="button" data-filter="all" aria-pressed="true">Semua</button>
+      <button class="filter" type="button" data-filter="in" aria-pressed="false">Setoran</button>
+      <button class="filter" type="button" data-filter="out" aria-pressed="false">Penarikan</button>
+    </div>
+
+    <section class="card" aria-label="Daftar transaksi">
+      <ul class="tx-list" id="historyList"></ul>
+      <p class="empty-state" id="historyEmpty" hidden>Belum ada transaksi pada filter ini.</p>
+    </section>
+    <p class="history-note">Menampilkan transaksi terakhir. Data demo tersimpan di browser ini.</p>
+  </section>
+
+  <!-- Withdraw -->
+  <section class="view" id="view-withdraw" aria-labelledby="withdraw-title" hidden>
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Penarikan saldo</p>
+        <h1 id="withdraw-title">Tarik saldo</h1>
+        <p>Pilih nominal dan metode. Dana dikirim maksimal 1×24 jam kerja.</p>
+      </div>
+    </div>
+
+    <div class="withdraw-grid">
+      <form class="card form-stack" id="withdrawForm" novalidate>
+        <div class="field">
+          <label for="amount">Jumlah penarikan</label>
+          <div class="amount-box">
+            <span>Rp</span>
+            <input id="amount" name="amount" type="text" inputmode="numeric" autocomplete="off" placeholder="20.000" aria-describedby="amountHint amountError">
+          </div>
+          <p class="hint" id="amountHint">Minimal Rp20.000 · saldo tersedia <span id="availableHint">Rp 47.250</span></p>
+          <p class="error" id="amountError" role="alert"></p>
+          <div class="chips" aria-label="Nominal cepat">
+            <button class="chip-btn" type="button" data-amount="20000">Rp20.000</button>
+            <button class="chip-btn" type="button" data-amount="30000">Rp30.000</button>
+            <button class="chip-btn" type="button" data-amount="all">Semua saldo</button>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Metode penarikan</legend>
+          <div class="method-grid">
+            <label class="method">
+              <input type="radio" name="method" value="dana" checked>
+              <b>DANA</b>
+              <small>Dompet digital</small>
+            </label>
+            <label class="method">
+              <input type="radio" name="method" value="gopay">
+              <b>GoPay</b>
+              <small>Dompet digital</small>
+            </label>
+            <label class="method">
+              <input type="radio" name="method" value="bank">
+              <b>Bank</b>
+              <small>Rekening Indonesia</small>
+            </label>
+          </div>
+          <p class="error" id="methodError" role="alert"></p>
+        </fieldset>
+
+        <div class="field" id="bankField" hidden>
+          <label for="bank">Bank tujuan</label>
+          <select class="input" id="bank" name="bank">
+            <option value="BCA">BCA</option>
+            <option value="BRI">BRI</option>
+            <option value="BNI">BNI</option>
+            <option value="Mandiri">Mandiri</option>
+            <option value="BTN">BTN</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="account" id="accountLabel">Nomor HP DANA</label>
+          <input class="input" id="account" name="account" type="text" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="081234567890" aria-describedby="accountHint accountError">
+          <p class="hint" id="accountHint">9–15 digit nomor HP terdaftar.</p>
+          <p class="error" id="accountError" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="holder">Nama pemilik</label>
+          <input class="input" id="holder" name="holder" type="text" autocomplete="name" maxlength="60" placeholder="Sesuai akun DANA" aria-describedby="holderError">
+          <p class="error" id="holderError" role="alert"></p>
+        </div>
+
+        <p class="notice">Tidak ada biaya admin. Pastikan nomor tujuan aktif dan atas nama sendiri.</p>
+
+        <button class="btn btn-primary btn-block" type="submit" id="reviewBtn">Tinjau penarikan</button>
+      </form>
+
+      <aside class="card summary-card" aria-labelledby="summary-title">
+        <div class="card-head"><h2 id="summary-title">Ringkasan</h2></div>
+        <div class="summary-row"><span>Jumlah</span><span class="num" id="summaryAmount">Rp0</span></div>
+        <div class="summary-row"><span>Metode</span><span id="summaryMethod">DANA</span></div>
+        <div class="summary-row"><span>Tujuan</span><span id="summaryAccount">—</span></div>
+        <div class="summary-row"><span>Biaya admin</span><span class="num">Rp0</span></div>
+        <div class="summary-row total"><span>Total diterima</span><span class="num" id="summaryTotal">Rp0</span></div>
+        <p class="summary-note">Minimal Rp20.000. Saldo di bawah batas tetap tersimpan. Penarikan diproses maksimal 1×24 jam kerja.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap app-foot">
+    <span>RE:CYCLES · Prototipe demo</span>
+    <span><a href="index.html">Beranda</a> · <a href="index.html#faq">Bantuan</a> · <button type="button" id="resetBtn">Reset data demo</button></span>
+  </div>
+</footer>
+
+<dialog id="withdrawDialog" aria-labelledby="confirmTitle">
+  <div id="confirmPane">
+    <div class="dialog-head">
+      <h2 id="confirmTitle">Konfirmasi penarikan</h2>
+      <button class="dialog-close" type="button" id="dialogClose" aria-label="Tutup">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="receipt">
+        <div class="receipt-row"><span>Jumlah</span><span id="confirmAmount">Rp0</span></div>
+        <div class="receipt-row"><span>Metode</span><span id="confirmMethod">DANA</span></div>
+        <div class="receipt-row"><span>Tujuan</span><span id="confirmAccount">—</span></div>
+        <div class="receipt-row"><span>Biaya</span><span>Rp0</span></div>
+        <div class="receipt-row total"><span>Diterima</span><span id="confirmTotal">Rp0</span></div>
+      </div>
+      <p class="summary-note" style="margin-top:14px">Periksa nomor tujuan. Penarikan tidak bisa dibatalkan setelah diproses.</p>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn" type="button" id="cancelBtn">Batal</button>
+      <button class="btn btn-primary" type="button" id="confirmBtn">Konfirmasi</button>
+    </div>
+  </div>
+
+  <div id="successPane" hidden>
+    <div class="dialog-head">
+      <h2 id="successTitle">Penarikan diproses</h2>
+      <button class="dialog-close" type="button" id="successClose" aria-label="Tutup">×</button>
+    </div>
+    <div class="dialog-body dialog-success">
+      <div class="success-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 26 26"><path d="M6 13.5l4.5 4.5L20 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2>Dana sedang diproses</h2>
+      <p>Saldo sudah dipotong. Dana masuk maksimal 1×24 jam kerja.</p>
+      <div class="receipt">
+        <div class="receipt-row"><span>Jumlah</span><span id="successAmount">Rp0</span></div>
+        <div class="receipt-row"><span>Metode</span><span id="successMethod">DANA</span></div>
+        <div class="receipt-row"><span>Tujuan</span><span id="successAccount">—</span></div>
+        <div class="receipt-row"><span>ID transaksi</span><span id="successId">—</span></div>
+        <div class="receipt-row"><span>Waktu</span><span id="successTime">—</span></div>
+        <div class="receipt-row"><span>Status</span><span>Diproses</span></div>
+      </div>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-primary" type="button" id="successDone">Selesai</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  const fmt = new Intl.NumberFormat("id-ID");
+  const rp = value => "Rp" + fmt.format(value);
+  const esc = value => String(value).replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[ch]));
+  const digits = value => String(value).replace(/\D/g, "");
+
+  const store = {
+    get(key, fallback){
+      try {
+        const raw = localStorage.getItem(key);
+        return raw === null ? fallback : JSON.parse(raw);
+      } catch (error) { return fallback; }
+    },
+    set(key, value){
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (error) {}
+    },
+    del(key){
+      try { localStorage.removeItem(key); } catch (error) {}
+    }
+  };
+
+  const DEFAULT_USER = { name: "Ayu Pramesti", npm: "2012345678" };
+  const DEFAULT_TX = [
+    { id:"RC-0912-4182", title:"Setor botol", detail:"12 botol · Gedung A", date:"2026-12-09T14:32:00", amount:3000, status:"Berhasil" },
+    { id:"RC-0712-2210", title:"Tarik saldo", detail:"DANA · 0812••••3421", date:"2026-12-07T10:15:00", amount:-20000, status:"Berhasil" },
+    { id:"RC-0512-8831", title:"Setor botol", detail:"8 botol · Perpustakaan", date:"2026-12-05T09:48:00", amount:2000, status:"Berhasil" },
+    { id:"RC-0212-5507", title:"Setor botol", detail:"20 botol · Kantin Utama", date:"2026-12-02T12:06:00", amount:5000, status:"Berhasil" },
+    { id:"RC-2811-1904", title:"Tarik saldo", detail:"GoPay · 0813••••7788", date:"2026-11-28T16:22:00", amount:-20000, status:"Berhasil" },
+    { id:"RC-2511-7742", title:"Setor botol", detail:"15 botol · Gedung A", date:"2026-11-25T11:10:00", amount:3750, status:"Berhasil" },
+    { id:"RC-2011-6620", title:"Bonus kampanye", detail:"Tantangan 20 botol", date:"2026-11-20T08:00:00", amount:5000, status:"Berhasil" },
+    { id:"RC-1811-3389", title:"Setor botol", detail:"10 botol · Perpustakaan", date:"2026-11-18T13:25:00", amount:2500, status:"Berhasil" }
+  ];
+
+  const storedUser = store.get("recycles_user", DEFAULT_USER);
+  const storedTx = store.get("recycles_tx", DEFAULT_TX);
+  const state = {
+    user: storedUser && typeof storedUser === "object" ? storedUser : DEFAULT_USER,
+    balance: store.get("recycles_balance", 47250),
+    points: store.get("recycles_points", 189),
+    tx: Array.isArray(storedTx) ? storedTx : DEFAULT_TX
+  };
+
+  function persist(){
+    store.set("recycles_balance", state.balance);
+    store.set("recycles_points", state.points);
+    store.set("recycles_tx", state.tx);
+  }
+
+  function formatDate(iso){
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return iso;
+    const day = date.toLocaleDateString("id-ID", { day:"numeric", month:"short", year:"numeric" });
+    const time = date.toLocaleTimeString("id-ID", { hour:"2-digit", minute:"2-digit" }).replace(":", ".");
+    return day + ", " + time;
+  }
+
+  function statusClass(status){
+    return status === "Berhasil" ? "ok" : status === "Gagal" ? "fail" : "proc";
+  }
+
+  function maskAccount(number){
+    const value = digits(number);
+    if (value.length <= 4) return value;
+    return value.slice(0, 4) + "••••" + value.slice(-4);
+  }
+
+  function txRow(tx){
+    const incoming = tx.amount >= 0;
+    return '<li class="tx-row">' +
+      '<span class="tx-ic ' + (incoming ? "in" : "out") + '" aria-hidden="true">' + (incoming ? "+" : "−") + '</span>' +
+      '<div><p class="tx-title">' + esc(tx.title) + '</p>' +
+      '<p class="tx-meta">' + esc(tx.detail) + ' · ' + esc(formatDate(tx.date)) + '</p></div>' +
+      '<div class="tx-right"><span class="tx-amount ' + (incoming ? "in" : "") + '">' +
+      (incoming ? "+" : "−") + rp(Math.abs(tx.amount)) + '</span>' +
+      '<span class="status ' + statusClass(tx.status) + '">' + esc(tx.status) + '</span></div></li>';
+  }
+
+  function renderUser(){
+    document.getElementById("userName").textContent = state.user.name || DEFAULT_USER.name;
+    document.getElementById("userNpm").textContent = state.user.npm || DEFAULT_USER.npm;
+    document.getElementById("userAvatar").textContent = (state.user.name || "AP")
+      .split(/\s+/).slice(0, 2).map(word => word[0]).join("").toUpperCase();
+  }
+
+  function renderBalance(){
+    document.getElementById("balance").textContent = rp(state.balance);
+    document.getElementById("points").textContent = state.points + " poin";
+    document.getElementById("bottles").textContent = state.points;
+    document.getElementById("availableHint").textContent = rp(state.balance);
+    document.getElementById("impactBottles").textContent = fmt.format(state.points);
+    document.getElementById("impactKg").textContent = (state.points * 0.025).toFixed(1).replace(".", ",") + " kg";
+  }
+
+  function renderRecent(){
+    const list = document.getElementById("recentList");
+    if (!state.tx.length) {
+      list.innerHTML = '<li class="empty-state">Belum ada transaksi.</li>';
+      return;
+    }
+    list.innerHTML = state.tx.slice(0, 4).map(txRow).join("");
+  }
+
+  let currentFilter = "all";
+  function renderHistory(){
+    const list = document.getElementById("historyList");
+    const empty = document.getElementById("historyEmpty");
+    const rows = state.tx.filter(tx => {
+      if (currentFilter === "in") return tx.amount >= 0;
+      if (currentFilter === "out") return tx.amount < 0;
+      return true;
+    });
+    list.innerHTML = rows.map(txRow).join("");
+    empty.hidden = rows.length > 0;
+  }
+
+  function renderAll(){
+    renderUser();
+    renderBalance();
+    renderRecent();
+    renderHistory();
+    updateSummary();
+  }
+
+  /* View switching */
+  const views = {
+    dashboard: document.getElementById("view-dashboard"),
+    history: document.getElementById("view-history"),
+    withdraw: document.getElementById("view-withdraw")
+  };
+  const tabs = Array.from(document.querySelectorAll(".tab"));
+
+  function showView(name, updateHash){
+    if (!views[name]) return;
+    Object.keys(views).forEach(key => { views[key].hidden = key !== name; });
+    tabs.forEach(tab => {
+      if (tab.dataset.view === name) tab.setAttribute("aria-current", "page");
+      else tab.removeAttribute("aria-current");
+    });
+    if (updateHash !== false) {
+      try { history.replaceState(null, "", "#" + name); } catch (error) {}
+    }
+    if (name === "history") renderHistory();
+    if (name === "withdraw") updateSummary();
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  tabs.forEach(tab => tab.addEventListener("click", () => showView(tab.dataset.view)));
+  document.querySelectorAll("[data-go]").forEach(button => {
+    button.addEventListener("click", () => showView(button.dataset.go));
+  });
+
+  /* Filters */
+  document.querySelectorAll(".filter").forEach(button => {
+    button.addEventListener("click", () => {
+      currentFilter = button.dataset.filter;
+      document.querySelectorAll(".filter").forEach(item => {
+        item.setAttribute("aria-pressed", String(item === button));
+      });
+      renderHistory();
+    });
+  });
+
+  /* Withdraw form */
+  const amountInput = document.getElementById("amount");
+  const accountInput = document.getElementById("account");
+  const holderInput = document.getElementById("holder");
+  const bankSelect = document.getElementById("bank");
+  const bankField = document.getElementById("bankField");
+  const amountError = document.getElementById("amountError");
+  const accountError = document.getElementById("accountError");
+  const holderError = document.getElementById("holderError");
+  const methodError = document.getElementById("methodError");
+  const form = document.getElementById("withdrawForm");
+
+  function currentMethod(){
+    const checked = document.querySelector('input[name="method"]:checked');
+    return checked ? checked.value : "";
+  }
+
+  function methodLabel(){
+    const method = currentMethod();
+    if (method === "bank") return "Bank " + bankSelect.value;
+    if (method === "gopay") return "GoPay";
+    return method === "dana" ? "DANA" : "—";
+  }
+
+  function clearError(input, element){
+    if (element) element.textContent = "";
+    if (input) input.removeAttribute("aria-invalid");
+  }
+
+  function accountRules(){
+    const method = currentMethod();
+    const bank = method === "bank";
+    return {
+      label: bank ? "Nomor rekening" : (method === "gopay" ? "Nomor HP GoPay" : "Nomor HP DANA"),
+      hint: bank ? "6–20 digit nomor rekening, tanpa spasi." : "9–15 digit nomor HP terdaftar.",
+      min: bank ? 6 : 9,
+      max: bank ? 20 : 15
+    };
+  }
+
+  function updateMethodUI(){
+    const isBank = currentMethod() === "bank";
+    bankField.hidden = !isBank;
+    const rules = accountRules();
+    document.getElementById("accountLabel").textContent = rules.label;
+    document.getElementById("accountHint").textContent = rules.hint;
+    holderInput.placeholder = isBank ? "Sesuai nama rekening" : "Sesuai akun " + methodLabel();
+    clearError(accountInput, accountError);
+    updateSummary();
+  }
+
+  function updateSummary(){
+    const amount = Number(digits(amountInput.value) || 0);
+    const rules = accountRules();
+    document.getElementById("summaryAmount").textContent = rp(amount);
+    document.getElementById("summaryTotal").textContent = rp(amount);
+    document.getElementById("summaryMethod").textContent = methodLabel();
+    document.getElementById("summaryAccount").textContent =
+      accountInput.value ? maskAccount(accountInput.value) : "—";
+    document.getElementById("accountLabel").textContent = rules.label;
+    document.getElementById("accountHint").textContent = rules.hint;
+  }
+
+  document.querySelectorAll('input[name="method"]').forEach(radio => {
+    radio.addEventListener("change", updateMethodUI);
+  });
+  bankSelect.addEventListener("change", updateSummary);
+
+  amountInput.addEventListener("input", () => {
+    amountInput.value = digits(amountInput.value).slice(0, 9);
+    clearError(amountInput, amountError);
+    updateSummary();
+  });
+  accountInput.addEventListener("input", () => {
+    accountInput.value = digits(accountInput.value).slice(0, 20);
+    clearError(accountInput, accountError);
+    updateSummary();
+  });
+  holderInput.addEventListener("input", () => clearError(holderInput, holderError));
+
+  document.querySelectorAll("[data-amount]").forEach(button => {
+    button.addEventListener("click", () => {
+      amountInput.value = button.dataset.amount === "all"
+        ? String(state.balance)
+        : button.dataset.amount;
+      clearError(amountInput, amountError);
+      updateSummary();
+    });
+  });
+
+  function setError(input, element, message){
+    element.textContent = message;
+    input.setAttribute("aria-invalid", "true");
+  }
+
+  function validateWithdraw(){
+    let firstInvalid = null;
+    const amount = Number(digits(amountInput.value) || 0);
+    const method = currentMethod();
+    const account = digits(accountInput.value);
+    const holder = holderInput.value.trim();
+    const rules = accountRules();
+
+    clearError(amountInput, amountError);
+    clearError(accountInput, accountError);
+    clearError(holderInput, holderError);
+    clearError(null, methodError);
+
+    if (!amount) {
+      setError(amountInput, amountError, "Masukkan nominal penarikan.");
+      firstInvalid = firstInvalid || amountInput;
+    } else if (amount < 20000) {
+      setError(amountInput, amountError, "Minimal penarikan Rp20.000.");
+      firstInvalid = firstInvalid || amountInput;
+    } else if (amount > state.balance) {
+      setError(amountInput, amountError, "Saldo tidak cukup. Maksimal " + rp(state.balance) + ".");
+      firstInvalid = firstInvalid || amountInput;
+    }
+
+    if (!method) {
+      methodError.textContent = "Pilih metode penarikan.";
+      firstInvalid = firstInvalid || document.querySelector('input[name="method"]');
+    }
+
+    if (!account) {
+      setError(accountInput, accountError, "Masukkan nomor tujuan.");
+      firstInvalid = firstInvalid || accountInput;
+    } else if (account.length < rules.min || account.length > rules.max) {
+      setError(accountInput, accountError, rules.label + " harus " + rules.min + "–" + rules.max + " digit.");
+      firstInvalid = firstInvalid || accountInput;
+    }
+
+    if (holder.length < 3) {
+      setError(holderInput, holderError, "Nama pemilik minimal 3 karakter.");
+      firstInvalid = firstInvalid || holderInput;
+    }
+
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return null;
+    }
+
+    return {
+      amount,
+      method,
+      methodLabel: methodLabel(),
+      account,
+      holder,
+      bank: bankSelect.value
+    };
+  }
+
+  /* Dialog */
+  const dialog = document.getElementById("withdrawDialog");
+  const confirmPane = document.getElementById("confirmPane");
+  const successPane = document.getElementById("successPane");
+  const confirmBtn = document.getElementById("confirmBtn");
+  const dialogClose = document.getElementById("dialogClose");
+  const cancelBtn = document.getElementById("cancelBtn");
+  const successClose = document.getElementById("successClose");
+  const successDone = document.getElementById("successDone");
+  let pending = null;
+  let processing = false;
+  let processed = false;
+
+  function fillConfirm(data){
+    document.getElementById("confirmAmount").textContent = rp(data.amount);
+    document.getElementById("confirmTotal").textContent = rp(data.amount);
+    document.getElementById("confirmMethod").textContent = data.methodLabel;
+    document.getElementById("confirmAccount").textContent =
+      data.methodLabel + " · " + maskAccount(data.account) + " a.n. " + data.holder;
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const data = validateWithdraw();
+    if (!data) return;
+    pending = data;
+    fillConfirm(data);
+    confirmPane.hidden = false;
+    successPane.hidden = true;
+    dialog.setAttribute("aria-labelledby", "confirmTitle");
+    dialog.showModal();
+    confirmBtn.focus();
+  });
+
+  function finishWithdraw(){
+    if (!pending) return;
+    processing = true;
+    processed = true;
+    confirmBtn.disabled = true;
+    cancelBtn.disabled = true;
+    dialogClose.disabled = true;
+    confirmBtn.textContent = "Memproses…";
+
+    window.setTimeout(() => {
+      const now = new Date();
+      const id = "RC-" + String(now.getMonth() + 1).padStart(2, "0") +
+        String(now.getDate()).padStart(2, "0") + "-" +
+        String(Math.floor(Math.random() * 9000) + 1000);
+      const tx = {
+        id,
+        title: "Tarik saldo",
+        detail: pending.methodLabel + " · " + maskAccount(pending.account),
+        date: now.toISOString(),
+        amount: -pending.amount,
+        status: "Diproses"
+      };
+
+      state.balance -= pending.amount;
+      state.tx.unshift(tx);
+      persist();
+      renderAll();
+
+      document.getElementById("successAmount").textContent = rp(pending.amount);
+      document.getElementById("successMethod").textContent = pending.methodLabel;
+      document.getElementById("successAccount").textContent =
+        pending.methodLabel + " · " + maskAccount(pending.account) + " a.n. " + pending.holder;
+      document.getElementById("successId").textContent = id;
+      document.getElementById("successTime").textContent = formatDate(tx.date);
+
+      confirmPane.hidden = true;
+      successPane.hidden = false;
+      dialog.setAttribute("aria-labelledby", "successTitle");
+      processing = false;
+      confirmBtn.disabled = false;
+      cancelBtn.disabled = false;
+      dialogClose.disabled = false;
+      confirmBtn.textContent = "Konfirmasi";
+      successDone.focus();
+    }, 900);
+  }
+
+  confirmBtn.addEventListener("click", finishWithdraw);
+  dialogClose.addEventListener("click", () => dialog.close());
+  cancelBtn.addEventListener("click", () => dialog.close());
+  successClose.addEventListener("click", () => dialog.close());
+  successDone.addEventListener("click", () => dialog.close());
+
+  dialog.addEventListener("cancel", event => {
+    if (processing) event.preventDefault();
+  });
+
+  dialog.addEventListener("close", () => {
+    if (processed) {
+      form.reset();
+      pending = null;
+      processed = false;
+      updateMethodUI();
+      updateSummary();
+    }
+    confirmPane.hidden = false;
+    successPane.hidden = true;
+    dialog.setAttribute("aria-labelledby", "confirmTitle");
+    showView("dashboard");
+  });
+
+  /* QR pattern (decorative, not scannable) */
+  (function drawQr(){
+    const svg = document.getElementById("qrCode");
+    const NS = "http://www.w3.org/2000/svg";
+    const size = 21;
+    let seed = 37;
+    const random = () => {
+      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+      return seed / 0x7fffffff;
+    };
+    const add = (x, y, width, height, fill) => {
+      const rect = document.createElementNS(NS, "rect");
+      rect.setAttribute("x", x);
+      rect.setAttribute("y", y);
+      rect.setAttribute("width", width);
+      rect.setAttribute("height", height);
+      rect.setAttribute("fill", fill);
+      svg.appendChild(rect);
+    };
+    for (let y = 0; y < size; y += 1) {
+      for (let x = 0; x < size; x += 1) {
+        if (random() > 0.54) add(x, y, 1, 1, "#101811");
+      }
+    }
+    const finders = [[0,0],[14,0],[0,14]];
+    finders.forEach(([x, y]) => {
+      add(x, y, 7, 7, "#101811");
+      add(x + 1, y + 1, 5, 5, "#fbf8ee");
+      add(x + 2, y + 2, 3, 3, "#101811");
+    });
+  })();
+
+  /* Footer actions */
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    store.del("recycles_user");
+    window.location.href = "login.html";
+  });
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    if (!window.confirm("Reset saldo dan riwayat demo?")) return;
+    store.del("recycles_balance");
+    store.del("recycles_points");
+    store.del("recycles_tx");
+    store.del("recycles_user");
+    window.location.reload();
+  });
+
+  renderAll();
+  const initialView = window.location.hash.replace("#", "");
+  showView(views[initialView] ? initialView : "dashboard", false);
+  document.getElementById("todayLabel").textContent = new Date().toLocaleDateString("id-ID", {
+    weekday: "long", day: "numeric", month: "long", year: "numeric"
+  });
+})();
+</script>
+</body>
+</html>
