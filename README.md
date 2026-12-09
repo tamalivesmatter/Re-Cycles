@@ -1,89 +1,68 @@
-[README.md](https://github.com/user-attachments/files/36086465/README.md)
+[Uploading README2.md…]()
 # RE:CYCLES
 
-Website penukaran botol plastik menjadi saldo untuk mahasiswa Universitas Nusantara PGRI Kediri.
+Tukar botol plastik bekasmu jadi saldo.
 
-Mahasiswa menyetor botol plastik di mesin kampus. Mesin menghitung botol dan mengubahnya menjadi rupiah (Rp 250 per botol). Saldo masuk ke akun, lalu bisa ditarik tunai atau ditukar dengan merchandise.
+RE:CYCLES adalah layanan penukaran botol plastik untuk mahasiswa Universitas Nusantara PGRI Kediri. Setor botolmu di mesin kampus, saldo masuk ke akunmu, lalu tarik tunai atau tukar dengan merchandise. Setiap botol plastik bernilai **Rp 250**.
 
-Repositori ini berisi **antarmuka frontend**. Backend, integrasi SIAKAD, dan perangkat mesin belum termasuk (lihat [Status](#status)).
+## Cara memulai
 
-## Aturan penukaran
+### 1. Buat akun
+Daftar dengan nama dan **NPM**. NPM dicek ke data kampus supaya layanan ini hanya dipakai mahasiswa aktif. Setelah itu buat kata sandi minimal 8 karakter.
 
-- Harga: Rp 250 per botol.
-- Jenis: botol plastik saja.
-- Akun: mahasiswa aktif, diverifikasi lewat NPM (SIAKAD).
-- Mesin: Senin sampai Jumat, pada jam kuliah dan jam kerja.
-- Tarik tunai: minimal Rp 20.000.
-- Merchandise: pilih tunai atau merchandise per penarikan, tidak bisa keduanya.
-- Poin: setiap saldo yang terkumpul dikonversi menjadi poin.
+### 2. Setor botol di mesin
+Buka halaman **Setor** untuk menampilkan kode QR milikmu, lalu tunjukkan ke pemindai di mesin. Mesin akan menghitung botol plastikmu dan mengubahnya menjadi rupiah.
 
-## Fitur
+- Kode QR berganti setiap 60 detik. Kalau sudah kedaluwarsa, tekan **Perbarui kode**.
+- Mesin beroperasi **Senin sampai Jumat**, pada jam kuliah dan jam kerja.
+- Hanya **botol plastik** yang diterima.
 
-| Halaman | Isi |
+### 3. Pantau saldomu
+Halaman **Dasbor** menampilkan saldo, jumlah botol yang sudah kamu setor, grafik setoran per minggu, dan riwayat aktivitas. Ada juga progres menuju batas tarik tunai, jadi kamu tahu berapa botol lagi yang dibutuhkan.
+
+### 4. Tarik atau tukar saldo
+Di halaman **Tarik**, pilih salah satu:
+
+- **Uang tunai**, minimal Rp 20.000.
+- **Merchandise**, seperti tumbler.
+
+Dalam satu penarikan kamu hanya bisa memilih salah satu, tunai atau merchandise. Status penarikanmu bisa dipantau di halaman yang sama: Diajukan, Disetujui, lalu Selesai.
+
+### 5. Kumpulkan poin
+Setiap saldo yang terkumpul dikonversi menjadi poin. Jumlah poinmu bisa dilihat di halaman **Poin**.
+
+## Ringkasan aturan
+
+| Hal | Aturan |
 | --- | --- |
-| Landing | Pengenalan, simulator saldo 12 minggu, cara kerja, aturan, jadwal mesin |
-| Akun | Masuk dan daftar 3 langkah (data, verifikasi NPM, kata sandi) |
-| Dasbor | Saldo, cincin progres menuju batas tarik tunai, grafik botol per minggu, riwayat |
-| Setor | Kode QR dinamis (berganti tiap 60 detik) dan kartu sesi setoran |
-| Tarik | Tarik tunai atau merchandise, dan pelacak status penarikan |
-| Poin | Jumlah poin dan cara kerjanya |
-| Mesin | Jadwal hari ini dan daftar titik mesin |
+| Nilai botol | Rp 250 per botol |
+| Jenis botol | Botol plastik saja |
+| Siapa yang bisa ikut | Mahasiswa aktif Universitas Nusantara PGRI Kediri |
+| Hari mesin beroperasi | Senin sampai Jumat |
+| Tarik tunai | Minimal Rp 20.000 |
+| Merchandise | Pilih tunai atau merchandise, tidak keduanya sekaligus |
 
-Tersedia mode terang dan gelap. Di ponsel, menu akun tampil sebagai bar bawah.
+## Pertanyaan yang sering muncul
 
-## Teknologi
+**Siapa yang bisa memakai RE:CYCLES?**
+Mahasiswa aktif Universitas Nusantara PGRI Kediri yang mendaftar dengan NPM.
 
-- HTML, CSS, dan JavaScript tanpa framework, dalam satu file.
-- [GSAP](https://gsap.com) dan ScrollTrigger untuk animasi.
-- [Chart.js](https://www.chartjs.org) untuk diagram.
-- [qrcodejs](https://github.com/davidshimjs/qrcodejs) untuk kode QR.
-- Font Bricolage Grotesque dan Figtree (Google Fonts).
+**Botol apa saja yang bisa disetor?**
+Botol plastik saja.
 
-Library dimuat dari CDN, jadi halaman butuh koneksi internet.
+**Berapa saldo yang kudapat dari satu botol?**
+Rp 250.
 
-## Menjalankan
+**Kapan saldoku bisa ditarik tunai?**
+Saat saldomu sudah mencapai Rp 20.000.
 
-1. Simpan berkas halaman sebagai `index.html`.
-2. Buka `index.html` di browser. Tidak ada proses build.
+**Bisakah menarik tunai sekaligus menukar merchandise?**
+Tidak. Pilih salah satu untuk setiap penarikan.
 
-Untuk server lokal (opsional):
+**Kode QR-ku sudah kedaluwarsa. Bagaimana?**
+Tekan **Perbarui kode** di halaman Setor untuk mendapatkan kode baru.
 
-```bash
-python3 -m http.server 8000
-```
+**Bolehkah menyetor di akhir pekan?**
+Mesin beroperasi Senin sampai Jumat. Halaman **Mesin** menampilkan hari ini mesin buka atau libur.
 
-Lalu buka `http://localhost:8000`.
-
-## Mengisi data nyata
-
-Data yang belum tersedia ada di objek `CONFIG` pada bagian atas `<script>`:
-
-```js
-const CONFIG = {
-  harga: 250,
-  minTarik: 20000,
-  machines: [],  // [{ nama: "...", lokasi: "..." }]
-  merch: []      // [{ nama: "...", harga: 0 }]
-};
-```
-
-Selama `machines` dan `merch` kosong, halaman menampilkan keadaan kosong yang sesuai. Semua angka akun (saldo, botol, poin) dimulai dari nol, tanpa data contoh.
-
-## Status
-
-Ini tampilan frontend. Hal-hal berikut masih perlu dibuat sebelum dipakai sungguhan:
-
-- **Verifikasi SIAKAD dan login:** saat ini hanya memeriksa format NPM (angka, minimal 8 digit) di sisi browser. Perlu diganti dengan panggilan ke server.
-- **Kode QR:** isinya teks biasa (`RECYCLES|NPM|waktu`) dan bisa dipalsukan. Server harus menandatangani kode dan menolak kode yang kedaluwarsa.
-- **Penyimpanan data:** data hanya ada di memori halaman, jadi hilang saat halaman dimuat ulang. Perlu sesi dan basis data.
-- **Mesin:** sesi setoran belum menerima data dari mesin.
-- **Penarikan:** permintaan belum diproses atau disetujui oleh admin.
-- **Anti-curang:** batas harian, deteksi jenis botol, dan penanganan mesin offline dikerjakan di backend dan mesin.
-
-## Struktur
-
-```
-.
-├── index.html   # seluruh antarmuka (HTML, CSS, JS)
-└── README.md
-```
+Selamat menyetor, dan terima kasih sudah ikut mengurangi sampah plastik di kampus.
