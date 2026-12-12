@@ -16,6 +16,10 @@ Prototipe landing page dan dashboard setor botol plastik untuk mahasiswa Univers
 
 Semua halaman memakai satu domain dan link relatif. Tidak ada build step.
 
+## Fleksibel di semua perangkat
+
+Layout responsif untuk Android, iOS, tablet, dan desktop: 320, 375, 414, 768, 1024, 1440 px tanpa scroll horizontal. Kontrol sentuh minimal 44px, font input 16px agar iOS tidak auto-zoom, memakai `100dvh` untuk dialog, dan menghormati `prefers-reduced-motion`.
+
 ## Menjalankan lokal
 
 ```bash
@@ -66,8 +70,10 @@ Situs: `https://<user>.github.io/<repo>/`. Jika tanpa `gh`, create repo kosong d
 Setiap `git push` ke branch yang terhubung otomatis memicu build/deploy ulang. Tidak perlu upload manual.
 
 1. Netlify → Add new site → Import an existing project → pilih repo GitHub.
-2. Build command dikosongkan, publish directory: root.
+2. Build command dikosongkan, publish directory: root (`netlify.toml` sudah menetapkan `publish = "."`).
 3. Deploy. Setelah itu, push berikutnya otomatis ter-deploy.
+
+Daftar file di repo ini: `index.html`, `login.html`, `app.html`, `swiss.css`, `robots.txt`, `netlify.toml`, `README.md`, `README2.md`, `design-system/`.
 
 ## Catatan produksi
 

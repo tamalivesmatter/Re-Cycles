@@ -1,0 +1,3 @@
+# Situs statis tanpa build step. Netlify cukup menyajikan folder root.
+[build]
+  publish = "."
