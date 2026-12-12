@@ -11,6 +11,7 @@ Prototipe landing page dan dashboard setor botol plastik untuk mahasiswa Univers
 | `app.html` | Dashboard transaksi: saldo, QR setor, dampak, riwayat, penarikan saldo |
 | `swiss.css` | Style bersama untuk halaman login dan dashboard |
 | `design-system/re-cycles/MASTER.md` | Token, komponen, dan aturan desain untuk halaman berikutnya |
+| `README2.md` | Panduan fitur, cara pakai, dan langkah lanjut ke produksi |
 | `robots.txt` | Perizinan crawling sederhana |
 
 Semua halaman memakai satu domain dan link relatif. Tidak ada build step.
@@ -60,9 +61,18 @@ Situs: `https://<user>.github.io/<repo>/`. Jika tanpa `gh`, create repo kosong d
 4. Build command dikosongkan, output directory: root.
 5. Deploy.
 
+**Netlify**
+
+Setiap `git push` ke branch yang terhubung otomatis memicu build/deploy ulang. Tidak perlu upload manual.
+
+1. Netlify → Add new site → Import an existing project → pilih repo GitHub.
+2. Build command dikosongkan, publish directory: root.
+3. Deploy. Setelah itu, push berikutnya otomatis ter-deploy.
+
 ## Catatan produksi
 
 - Ganti data statistik, lokasi mesin, email helpdesk, dan ketentuan saldo dengan data asli.
 - Validasi NPM masih demo. Untuk produksi, hubungkan ke API SIAKAD dan backend penarikan.
-- Landing page memakai GSAP + ScrollTrigger dan Chart.js dari CDN. Halaman login dan dashboard tidak memakai dependency JavaScript.
+- Landing page memakai GSAP + ScrollTrigger dan Chart.js dari CDN. Dashboard memakai GSAP dari CDN untuk animasi saldo; login tidak memakai dependency JavaScript.
+- Animasi: klik botol di hero landing untuk animasi putar+fade; klik nominal saldo di dashboard untuk animasi "dissect" lalu kembali.
 - Palet: kertas `#f2edde`, hijau `#0d5a38`, amber `#f2b41d` untuk nilai uang.
