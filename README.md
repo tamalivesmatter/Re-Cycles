@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36102117/README.md)
 # RE:CYCLES
 
 Prototipe landing page dan dashboard setor botol plastik untuk mahasiswa Universitas Nusantara PGRI Kediri.

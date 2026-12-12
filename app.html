@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <link rel="stylesheet" href="swiss.css">
 </head>
 <body>
@@ -53,6 +54,7 @@
         <section class="card balance-card" aria-labelledby="saldo-title">
           <p class="eyebrow" id="saldo-title">Saldo aktif</p>
           <p class="balance num" id="balance">Rp 47.250</p>
+<script>document.getElementById("balance").addEventListener("click", () => { gsap.to("#balance", {duration:.3, scale:1.1, y:-8, x:-8, rotation:2, background:"var(--amber)", color:"var(--ink)", boxShadow:"5px 5px 0 var(--ink)"}); gsap.to("#balance", {duration:.6, delay:.3, scale:1, y:0, x:0, rotation:0, background:"inherit", color:"inherit", boxShadow:"inherit"});});</script>
           <p class="balance-sub"><b id="points">189 poin</b> · setara <span id="bottles">189</span> botol plastik</p>
           <div class="balance-actions">
             <button class="btn btn-primary" type="button" data-go="withdraw">Tarik saldo</button>

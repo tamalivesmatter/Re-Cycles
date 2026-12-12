@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Panduan Presentasi &amp; FAQ RE:CYCLES</title>
+<style>
+  body{font-family:"Segoe UI",Tahoma,Geneva,sans-serif;font-size:11pt;line-height:1.45;color:#101811;margin:0;padding:22px;background:#fbf8ee}
+  h1{font-size:20pt;color:#0d5a38;margin:0 0 4px 0}
+  h2{font-size:14pt;color:#101811;border-bottom:2px solid #0d5a38;padding-bottom:4px;margin-top:20px;margin-bottom:8px}
+  h3{font-size:12pt;color:#178a52;margin-top:14px;margin-bottom:4px}
+  p{margin:6px 0}
+  ul,ol{margin:6px 0 6px 20px}
+  li{margin:3px 0}
+  .chip{display:inline-block;background:#f2b41d;border:1px solid #101811;border-radius:999px;padding:3px 9px;font-size:9pt;margin:2px 4px 2px 0}
+  table{border-collapse:collapse;width:100%;margin:10px 0}
+  th,td{border:1px solid #333;padding:6px 8px;font-size:9.5pt;vertical-align:top}
+  th{background:#e7dfc9;color:#101811}
+  .callout{border-left:4px solid #0d5a38;background:#e7dfc9;padding:10px 14px;margin:12px 0;font-size:9.5pt}
+  .warn{border-left:4px solid #bf3b2b;background:#f5e6e4;padding:10px 14px;margin:12px 0;font-size:9.5pt}
+  .q{font-weight:bold;color:#0d5a38;margin-top:12px}
+  .a{margin-left:8px;margin-bottom:8px}
+  .pagebreak{page-break-before:always}
+</style>
+</head>
+<body>
+
+<h1>Panduan Presentasi &amp; FAQ Website RE:CYCLES</h1>
+<p><strong>Prototipe:</strong> Setor botol plastik, saldo, dan penarikan untuk mahasiswa Universitas Nusantara PGRI Kediri.<br>
+<strong>Slogan:</strong> Botol bekas. Jadi saldo.<br>
+<strong>Format:</strong> Satu domain, tiga halaman, tanpa build step, siap deploy GitHub Pages atau Vercel.</p>
+
+<h2>1. Fitur-Fitur Utama Website</h2>
+
+<h3>A. Halaman Publik (index.html — Eco-Brutalist Editorial)</h3>
+<ul>
+  <li><b>Hero:</strong> Judul besar, deskripsi satu kalimat, tombol Daftar dengan NPM, tautan Masuk.</li>
+  <li><b>Statistik dampak:</strong> Contoh 128.460 botol, 3.212 setoran, Rp32,1jt, 1.840 poin (data placeholder/demo).</li>
+  <li><b>Kalkulator saldo:</strong> Masukkan jumlah botol, hitung saldo dan poin secara instan.</li>
+  <li><b>Cara kerja (4 langkah):</strong> Daftar NPM &amp; email &rarr; Setor botol di mesin &rarr; Mesin hitung saldo masuk &rarr; Tarik atau tukar.</li>
+  <li><b>Verifikasi NPM (SIAKAD):</strong> Form cek NPM 8&ndash;12 digit, status aktif dicek ke SIAKAD (simulasi demo).</li>
+  <li><b>Email pribadi untuk verifikasi:</strong> Kode verifikasi 6 digit dikirim ke email pribadi mahasiswa (karena tidak ada email kampus).</li>
+  <li><b>Syarat tarik saldo:</strong> Minimal Rp20.000, metode DANA/GoPay/Bank, biaya admin Rp0, maksimal 1&times;24 jam kerja, saldo berlaku 12 bulan.</li>
+  <li><b>Jadwal dan lokasi mesin:</strong> Gedung A, Perpustakaan, Kantin Utama (contoh data demo).</li>
+  <li><b>FAQ:</strong> Jenis botol, nilai per botol, waktu saldo masuk, NPM tidak terbaca, frekuensi tarik, tukar merchandise, saldo hangus.</li>
+</ul>
+
+<h3>B. Halaman Masuk (login.html — Swiss Transaction)</h3>
+<ul>
+  <li>Masuk dengan NPM dan password (demo: NPM 8&ndash;12 digit, password minimal 6 karakter).</li>
+  <li>Validasi per field dengan pesan error yang jelas, tidak hanya warna.</li>
+  <li>Tautan ke dashboard demo untuk calon pengguna yang belum punya akun.</li>
+  <li>Catatan: data tidak dikirim ke server, hanya disimpan di browser ini (demo).</li>
+</ul>
+
+<h3>C. Dashboard Transaksi (app.html — Swiss Transaction)</h3>
+<ul>
+  <li><b>Saldo dan poin:</strong> Tampilan besar, nominal uang rata kanan (tabular-nums), poin terpisah dari saldo.</li>
+  <li><b>QR setor pribadi:</strong> Kode QR ilustrasi untuk ditunjukkan ke mesin (tidak dapat dipindai di demo).</li>
+  <li><b>Dampak pribadi:</strong> Botol terkumpul, setoran, poin sejak bergabung.</li>
+  <li><b>Mesin kampus:</strong> Lokasi dan status buka/tutup.</li>
+  <li><b>Riwayat transaksi:</strong> Filter Semua / Setoran / Penarikan, ID transaksi, waktu, status Berhasil/Diproses/Gagal.</li>
+  <li><b>Tarik saldo:</strong> Form nominal, metode DANA/GoPay/Bank, nomor tujuan, nama pemilik, ringkasan sebelum konfirmasi, dialog konfirmasi, struk digital dengan ID transaksi.</li>
+  <li><b>Keamanan transaksi:</strong> Tombol dikunci saat proses, cegah double withdrawal, saldo tidak cukup ditolak, reset data demo di footer.</li>
+</ul>
+
+<h2>2. Panduan Run-Through Presentasi</h2>
+<ol>
+  <li>Buka <code>index.html</code> di browser. Tampilkan halaman beranda, hero, dan statistik dampak.</li>
+  <li>Klik <b>Daftar dengan NPM</b> atau scroll ke bagian verifikasi NPM.</li>
+  <li>Masukkan <b>email pribadi</b> dan <b>NPM</b>, klik <b>Cek NPM dan Kirim Verifikasi</b>.</li>
+  <li>Masukkan <b>kode verifikasi 6 digit</b> (demo: kode apa saja), klik <b>Verifikasi kode</b>, arahkan ke <i>app.html</i>.</li>
+  <li>Di dashboard, tampilkan saldo, poin, QR setor, riwayat transaksi.</li>
+  <li>Klik <b>Tarik saldo</b>, isi nominal, pilih metode, isi nomor tujuan dan nama, klik <b>Tinjau penarikan</b>, lalu <b>Konfirmasi</b>.</li>
+  <li>Tampilkan struk digital dengan ID transaksi dan waktu, lalu kembali ke dashboard untuk lihat saldo berkurang dan transaksi baru berstatus <i>Diproses</i>.</li>
+  <li>Kembali ke <i>index.html</i> untuk FAQ dan jadwal mesin.</li>
+</ol>
+
+<div class="callout"><b>Tips presentasi:</strong> Gunakan mode layar penuh. Jelaskan bahwa semua data (saldo Rp47.250, poin 189, riwayat, mesin) adalah data demo/prototipe dan disimpan di <code>localStorage</code> browser, bukan server asli.</div>
+
+<h2>3. Kumpulan Pertanyaan dan Jawaban (Q&amp;A)</h2>
+
+<h3>3.1 Desain dan Tampilan</h3>
+<p class="q">Q1. Mengapa website pakai dua gaya desain yang berbeda (eco-brutalist di halaman publik, Swiss di halaman transaksi)?</p>
+<p class="a">Jawab: Halaman publik perlu menarik perhatian mahasiswa dan membangun identitas daur ulang, jadi gaya eco-brutalist editorial (border tebal, hard shadow, tipografi besar) cocok untuk kampanye dan informasi. Namun layar transaksi melibatkan uang dan data pribadi, sehingga perlu tampilan yang tenang, rapi, mudah dipindai, dan tidak menggugah kecemasan. Gaya Swiss Modernism (grid rapi, border tipis, banyak ruang putih, tanpa animasi berlebihan) dipakai agar pengguna fokus pada nominal dan konfirmasi.</p>
+
+<p class="q">Q2. Mengapa tidak ada gradient ungu/pink, glassmorphism, atau neumorphism?</p>
+<p class="a">Jawab: Itu sengaja dihindari. Gradient ungu/pink sering disebut sebagai anti-pattern desain AI generatif. Glassmorphism dan neumorphism memiliki kontras rendah, kurang cocok untuk menampilkan nominal uang dan status transaksi, serta sulit diakses oleh pengguna dengan gangguan penglihatan. Palet RE:CYCLES pakai warna padat: kertas (#f2edde), hijau (#0d5a38), dan amber (#f2b41d).</p>
+
+<p class="q">Q3. Mengapa tidak ada dark mode default di halaman pembayaran?</p>
+<p class="a">Jawab: Dark mode default tidak ideal untuk layar transaksi/uang karena kontras teks kecil dan nominal dapat menurunkan konsistensi dan keterbacaan di lingkungan kampus yang terang. Dark mode boleh disediakan sebagai opsi nanti, bukan sebagai default layar pembayaran.</p>
+
+<p class="q">Q4. Mengapa palet utama hijau dan amber?</p>
+<p class="a">Jawab: Hijau mewakili identitas daur ulang dan lingkungan. Amber dipakai untuk nilai uang dan perhatian (hanya satu CTA amber per layar, misalnya tombol penarikan utama), agar pengguna tidak bingung mana aksi yang prioritas. Merah hanya untuk gagal/aksi destruktif.</p>
+
+<p class="q">Q5. Mengapa status transaksi tidak dibedakan hanya dengan warna?</p>
+<p class="a">Jawab: Karena pengguna dengan buta warna mungkin tidak bisa membedakan hijau (berhasil) dan merah (gagal). Setiap status selalu disertai teks, misalnya <i>Berhasil</i>, <i>Diproses</i>, atau <i>Gagal</i>, selain warna badge. Ini memenuhi prinsip aksesibilitas: warna bukan satu-satunya indikator informasi.</p>
+
+<h3>3.2 Keamanan</h3>
+<p class="q">Q6. Verifikasi NPM dan email itu untuk apa?</p>
+<p class="a">Jawab: Untuk mencegah dua hal: (1) akun dibuat dua kali oleh satu orang, dan (2) akun dibuat oleh orang yang bukan pemilik NPM tersebut. NPM dicek ke data SIAKAD (status mahasiswa aktif, bukan cuti atau lulus). Satu NPM hanya boleh terikat satu akun; pendaftaran kedua dengan NPM yang sama ditolak otomatis. Kode verifikasi dikirim ke email pribadi milik pemilik NPM, sehingga orang lain yang mengetahui NPM seseorang masih butuh akses email pribadi tersebut untuk menyelesaikan pendaftaran.</p>
+
+<p class="q">Q7. Menggunakan email pribadi, bukan email kampus. Mengapa?</p>
+<p class="a">Jawab: Di kampus ini tidak disediakan fasilitas email kampus untuk mahasiswa. Karena verifikasi tidak dapat dikirim ke email kampus, alur pendaftaran diarahkan menggunakan email pribadi yang dimasukkan mahasiswa pada tahap pendaftaran pertama. Kode verifikasi 6 digit dikirim ke email pribadi tersebut.</p>
+
+<p class="q">Q8. Apakah satu NPM bisa dibuat lebih dari satu akun?</p>
+<p class="a">Jawab: Tidak. Prinsipnya satu NPM, satu akun. Sistem memeriksa NPM ke SIAKAD dan mencatat bahwa NPM sudah terdaftar. Pendaftaran kedua dengan NPM yang sama akan ditolak otomatis.</p>
+
+<p class="q">Q9. Apakah penarikan saldo bisa dilakukan sembarangan tanpa batasan?</p>
+<p class="a">Jawab: Tidak. Terdapat beberapa batasan: minimal penarikan Rp20.000, saldo harus mencukupi, pemilih wajib mengisi nomor tujuan dan nama pemilih, ada dialog konfirmasi sebelum diproses, tombol dikunci saat proses untuk mencegah klik ganda, dan setiap penarikan dicatat dengan ID transaksi dan waktu. Saldo di bawah batas minimal tetap tersimpan dan dapat ditambah kapan saja.</p>
+
+<p class="q">Q10. Data mahasiswa disimpan di mana? Apakah aman untuk transaksi nyata?</p>
+<p class="a">Jawab: Prototipe saat ini menyimpan data demo di <code>localStorage</code> browser pengguna saja, tidak dikirim ke server, dan tidak ada backend asli. Oleh karena itu, website <b>belum aman dan belum siap</strong> untuk transaksi uang nyata. Untuk produksi diperlukan backend server terenkripsi, database teraman, integrasi API SIAKAD asli, payment gateway terlisensi, HTTPS, serta audit keamanan dan privasi data.</p>
+
+<h3>3.3 Efisiensi Biaya</h3>
+<p class="q">Q11. Mengapa biaya operasional website ini rendah?</p>
+<p class="a">Jawab: Karena website adalah situs statis tanpa build step, tidak memerlukan server database untuk prototipe, dan dapat dihosting gratis di GitHub Pages atau Vercel. Tidak ada lisensi perangkat lunak berbayar: font dari Google Fonts gratis, GSAP dan Chart.js lewat CDN. Semua halaman berbagi satu stylesheet (<code>swiss.css</code>) untuk halaman transaksi.</p>
+
+<p class="q">Q12. Biaya apa saja yang masih diperlukan saat berkembang ke produksi?</p>
+<p class="a">Jawab: Domain (.id/.ac.id), backend server dan database, integrasi API SIAKAD kampus, biaya verifikasi email/SMS, biaya transaksi payment gateway (DANA/GoGoPay/bank), biaya pengadaan dan pemeliharaan mesin setor, biaya maintenance website, serta izin dan kerjasama resmi dengan universitas.</p>
+
+<p class="q">Q13. Mengapa tidak menggunakan framework seperti React atau Next.js untuk prototipe ini?</p>
+<p class="a">Jawab: Untuk prototipe statis satu domain, framework berat tidak diperlukan. HTML statis dengan satu stylesheet lebih ringan, lebih cepat dimuat, tidak perlu proses build, dan lebih mudah dipelajari maupun dipelihara oleh mahasiswa tanpa latar belakang pengembangan web yang dalam.</p>
+
+<p class="q">Q14. Berkirakan biaya hosting per bulan?</p>
+<p class="a">Jawab: GitHub Pages dan Vercel menawarkan hosting gratis untuk situs statis publik. Biaya utama hanya domain (sekitar Rp100.000&ndash;200.000 per tahun, tergantung ekstensinya) serta biaya produksi lain (backend, gateway, mesin) yang belum termasuk dalam prototipe ini.</p>
+
+<h3>3.4 Verifikasi NPM &amp; Email (Detail Alur)</h3>
+<p class="q">Q15. Jelaskan alur pendaftaran dari awal hingga akhir.</p>
+<p class="a">Jawab: (1) Mahasiswa masuk ke halaman beranda dan klik Daftar dengan NPM. (2) Membaca checklist verifikasi: NPM aktif di SIAKAD, email pribadi untuk verifikasi, satu NPM satu akun, QR pribadi terikat akun. (3) Isi form: email pribadi dan NPM. (4) Sistem memeriksa format email dan NPM (8&ndash;12 digit). (5) Jika valid, simulasi verifikasi NPM ke SIAKAD dan kode verifikasi 6 digit dikirim ke email pribadi yang dimasukkan. (6) Mahasiswa memasukkan kode verifikasi 6 digit. (7) Kode benar &rarr; verifikasi berhasil &rarr; dialihkan ke dashboard <i>app.html</i>.</p>
+
+<p class="q">Q16. Bagaimana sistem mencegah akun dibuat dua kali?</p>
+<p class="a">Jawab: Setiap NPM dicocokkan dengan data SIAKAD dan dicatat dalam sistem akun. Jika NPM sudah terdaftar, pendaftaran baru dengan NPM yang sama ditolak otomatis. Karena satu NPM terikat satu akun, tidak mungkin satu orang memiliki dua akun RE:CYCLES dengan NPM yang sama.</p>
+
+<p class="q">Q17. Bagaimana sistem mencegah orang lain membuat akun menggunakan NPM saya?</p>
+<p class="a">Jawab: Orang lain yang mengetahui NPM Anda masih tidak dapat melengkapi pendaftaran, karena kode verifikasi dikirim ke <b>email pribadi Anda</b>, bukan ke NPM saja. Tanpa akses ke inbox email pribadi Anda, kode verifikasi tidak bisa diperoleh dan pendaftaran tidak bisa diselesaikan.</p>
+
+<p class="q">Q18. Apa yang harus dilakukan jika kode verifikasi tidak sampai?</p>
+<p class="a">Jawab: Mahasiswa disarankan memeriksa inbox dan folder spam email pribadi. Jika masih tidak muncul, hubungi admin RE:CYCLES atau helpdesk untuk sinkronisasi akun (alur prototipe; di produksi perlu fitur kirim ulang kode dan dukungan email).</p>
+
+<h3>3.5 Transaksi dan Penarikan</h3>
+<p class="q">Q19. Mesin setor ada di mana dan kapan buka?</p>
+<p class="a">Jawab: Contoh lokasi demo: Gedung A, Perpustakaan, dan Kantin Utama. Jam buka bervariasi (misalnya 07.30&ndash;16.00), buka Senin&ndash;Jumat, tutup Sabtu dan Minggu. Data ini adalah placeholder dan perlu diganti dengan jadwal asli kampus sebelum diluncurkan.</p>
+
+<p class="q">Q20. Berapa nilai satu botol plastik?</p>
+<p class="a">Jawab: Dalam prototipe, satu botol plastik bernilai Rp250 dan setara 1 poin. Nilai dihitung otomatis oleh mesin saat setoran diverifikasi. Angka ini adalah contoh dan perlu disesuaikan dengan kebijakan kampus nyata.</p>
+
+<p class="q">Q21. Kapan saldo dapat ditarik dan berapa lama prosesnya?</p>
+<p class="a">Jawab: Saldo dapat ditarik jika telah mencapai minimal Rp20.000. Penarikan diproses maksimal 1&times;24 jam kerja. Pengguna memilih metode DANA, GoPay, atau rekening bank Indonesia, lalu konfirmasi sebelum dana dikirim. Tidak ada biaya admin dalam prototipe ini.</p>
+
+<p class="q">Q22. Apakah saldo bisa hangus atau kedaluwarsa?</p>
+<p class="a">Jawab: Dalam ketentuan prototipe, saldo hangus hanya jika tidak ada aktivitas setor atau tarik selama 12 bulan berturut-turut. Setoran sekecil apa pun akan memperpanjang masa aktif saldo. Ketentuan ini mudah diubah sesuai kebijakan kampus.</p>
+
+<h3>3.6 Prototipe versus Produksi</h3>
+<p class="q">Q23. Apakah website ini siap digunakan oleh seluruh kampus segera?</p>
+<p class="a">Jawab: Belum. Ini adalah prototipe untuk presentasi kelas. Semua statistik, lokasi mesin, email helpdesk, nilai per botol, batas saldo, dan 1&times;24 jam kerja adalah placeholder. Untuk launch nyata, diperlukan data resmi kampus, backend SIAKAD, payment gateway, izin kampus, dan review hukum/privasi data.</p>
+
+<p class="q">Q24. Apa yang harus diganti atau ditambahkan sebelum produksi?</p>
+<p class="a">Jawab: (1) Ganti semua data placeholder dengan data asli kampus. (2) Pasang validasi NPM ke API SIAKAD asli. (3) Bangun backend penarikan dan integrasi payment gateway. (4) Siapkan email helpdesk resmi dan kontak admin. (5) Perbaiki ketentuan saldo dan masa berlaku sesuai kebijakan universitas. (6) Lakukan uji keamanan, aksesibilitas, dan uji layar kecil (mobile).</p>
+
+<div class="warn"><b>Catatan penting untuk presentasi:</strong> Semua fitur verifikasi, penarikan, dan saldo di website ini adalah simulasi demo. Tidak ada transaksi uang nyata, tidak ada email yang benar-benar terkirim, dan tidak ada penyimpanan data di server. Jangan menggunakan data pribadi asli saat demo di kelas.</div>
+
+<h2>4. Latar Belakang Singkat</h2>
+<p>RE:CYCLES dirancang sebagai program daur ulang botol plastik kampus tempat mahasiswa dapat setor botol di mesin kampus, saldo masuk otomatis ke akun digital, dan saldo dapat ditarik ke dompet digital atau bank. Desain dipilih dengan prinsip: marketing boleh menarik perhatian, namun layar transaksi harus tenang dan terpercaya. Website dibangun dengan satu domain tanpa build step agar mudah dipelihara dan dipublikasikan oleh tim mahasiswa.</p>
+
+</body>
+</html>
