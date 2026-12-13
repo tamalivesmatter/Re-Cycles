@@ -175,7 +175,7 @@ header{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:va
 @media (max-width:560px){
   .hero-visual{padding-bottom:0}
   .machine{box-shadow:5px 5px 0 var(--ink)}
-  .receipt{position:static;transform:rotate(1.5deg);width:100%;margin-top:18px;box-shadow:5px 5px 0 var(--ink)}
+  .receipt{position:relative;z-index:2;transform:rotate(1.5deg);width:100%;margin-top:18px;box-shadow:5px 5px 0 var(--ink)}
   .stamp{bottom:auto;top:46%;left:auto;right:-4px;transform:rotate(6deg)}
   .bottle-anim{position:static;display:inline-block;margin:12px 0 0}
   .stamp{display:none}
@@ -446,6 +446,7 @@ footer{background:var(--paper)}
           </svg>
         </span>
 <script>document.querySelector(".bottle-anim").addEventListener("click", () => { if(!window.gsap) return; gsap.fromTo(".bottle-anim svg", {scale:1, rotation:0, opacity:1}, {scale:1.3, rotation:180, duration:.4, ease:"power2.out"}); gsap.to(".bottle-anim svg", {opacity:0, duration:.6, delay:.4, onComplete(){ gsap.set(".bottle-anim svg",{opacity:1, scale:1, rotation:0}); }});});</script>
+        <div class="receipt">
           <div class="receipt-head"><strong>RE:CYCLES</strong><span>Bukti setor · 09.12.2026</span></div>
           <ul>
             <li><span>12 botol</span><span>Rp 3.000</span></li>
