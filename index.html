@@ -13,15 +13,15 @@
 /* Direction: eco-brutalist campus receipt. Paper stock, ink borders, hard
    shadows, one loud money colour. Amber means rupiah and nothing else. */
 :root{
-  --paper:#f2edde;
-  --paper-2:#e7dfc9;
-  --paper-3:#fbf8ee;
-  --ink:#101811;
-  --ink-2:#2f3d32;
-  --muted:#576455;
-  --green:#0d5a38;
-  --green-2:#178a52;
-  --amber:#f2b41d;
+  --paper:#f0eae8;
+  --paper-2:#e0d8c7;
+  --paper-3:#f0e8e0;
+  --ink:#2a2914;
+  --ink-2:#3a3928;
+  --muted:#6a6858;
+  --green:#576238;
+  --green-2:#7a8a5a;
+  --amber:#ffda5f;
   --amber-on-dark:#ffcc4d;
   --red:#9c2a1d;
   --line:2px solid var(--ink);
@@ -382,7 +382,25 @@ footer{background:var(--paper)}
       <a href="#faq">FAQ</a>
       <a href="login.html">Masuk</a>
     </nav>
-    <a class="btn btn-primary" href="#daftar">Daftar dengan NPM <span class="arr" aria-hidden="true">→</span></a>
+    <!-- Burger menu: sampah → uang -->
+<button class="burger" aria-label="Menu" aria-expanded="false" style="display:none;padding:8px;border:none;background:none;cursor:pointer">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="width:24px;height:24px">
+    <path d="M3 6h18M3 12h18M3 18h18"/>
+  </svg>
+</button>
+
+<!-- Nav links mobile -->
+<nav class="nav-links" aria-label="Navigasi utama" style="position:absolute;top:66px;left:0;right:0;background:var(--paper);border-top:1px solid var(--hair);padding:16px;transform:translateY(-100%);opacity:0;transition:opacity .3s">
+  <a href="#dampak">Dampak</a>
+  <a href="#kalkulator">Kalkulator</a>
+  <a href="#cara">Cara kerja</a>
+  <a href="#tarik">Tarik saldo</a>
+  <a href="#mesin">Mesin</a>
+  <a href="#faq">FAQ</a>
+  <a href="login.html">Masuk</a>
+</nav>
+
+<script>document.querySelector('.burger').addEventListener('click', () => { const nav = document.querySelector('.nav-links'); nav.style.transform = 'translateY(0)'; nav.style.opacity = '1'; });</script>
   </div>
 </header>
 
@@ -409,6 +427,10 @@ footer{background:var(--paper)}
   <section class="hero" id="atas">
     <div class="wrap hero-inner">
       <div class="hero-copy">
+        <a class="logo" href="index.html" aria-label="RE:CYCLES">
+          <img src="Asets/WhatsApp Unknown 2026-12-13 at 6.02.50 PM/Logoweb.jpeg" alt="RE:CYCLES" width="48" height="48" style="display:block;">
+          <span class="dot" aria-hidden="true"></span>
+        </a>
         <p class="kicker">Program daur ulang kampus — UN PGRI Kediri</p>
         <h1>Botol bekas.<br>Jadi <span class="mark">saldo.</span></h1>
         <p>Setor botol plastik di mesin kampus, saldo masuk otomatis ke akunmu. Tarik ke <strong>DANA, GoPay, atau bank</strong>, atau tukar dengan merchandise. Khusus mahasiswa aktif.</p>
@@ -416,7 +438,23 @@ footer{background:var(--paper)}
           <a class="btn btn-primary" href="#daftar">Daftar pakai NPM <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn" href="#kalkulator">Hitung saldoku</a>
         </div>
-        <p class="hero-note"><span class="live" aria-hidden="true"></span> Mesin beroperasi Senin–Jumat · 3 lokasi</p>
+
+        <div class="hero-methods" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px;align-items:center">
+          <div class="method-method" style="background:var(--paper-3);border:1px solid var(--hair);border-radius:8px;padding:12px;text-align:center;min-height:80px;display:flex;flex-direction:column;justify-content:center">
+            <svg width="32" height="32" style="margin:0 auto 8px;filter:drop-shadow(3px 3px 0 var(--ink))" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 5h2v2H5V7h2v6H3V5zm4.5 11.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM14 4h2v2h-2V4zm0 4h2v2h-2V8zm4.5 11.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM18 12h2v2h-2V12zm0-16v2h20V4z"/>
+            </svg>
+            <p>Uang</p>
+            <p style="font:500 .7rem/1 var(--mono);color:var(--green)">+1 poin</p>
+          </div>
+          <div class="method-method" style="background:var(--paper-3);border:1px solid var(--hair);border-radius:8px;padding:12px;text-align:center;min-height:80px;display:flex;flex-direction:column;justify-content:center">
+            <svg width="32" height="32" style="margin:0 auto 8px;filter:drop-shadow(3px 3px 0 var(--ink))" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 7h2v4h-2V7zm-3 4h2v12h-2v-4H9v-4h2V7zm3.5-3c0 .83-.67 1.5-1.5 1.5S14 6.17 14 5.33 13.33 4 12.5 4 11 4.67 11 5.5s.67.67.67 1.5zm-7.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 12h2v2H5V12zm4 4h12v2H5v-2zm0 4h2v8H5v-2zm7.5-3c0 .83-.67 1.5-1.5 1.5S5 6.17 5 5.33 5.67 4 6.5 4s1.5.67 1.5 1.5.67.67.67 1.5zm3 8h2v2h-2V20z"/>
+            </svg>
+            <p>Merchant</p>
+            <p style="font:500 .7rem/1 var(--mono);color:var(--green)">Tumbler</p>
+          </div>
+        </div>
       </div>
 
       <div class="hero-visual" aria-hidden="true">
@@ -458,7 +496,14 @@ footer{background:var(--paper)}
         </div>
 
         <div class="stamp"><strong>Rp250</strong>per botol</div>
-      </div>
+
+        <!-- Maskot: 1 besar kiri, 1 kecil kanan -->
+        <div class="hero-maskot" style="position:absolute;left:24px;top:200px;width:120px;height:120px;pointer-events:none">
+          <img src="Asets/WhatsApp Unknown 2026-12-13 at 6.02.50 PM/Maskot1.jpeg" alt="Maskot RE:CYCLES" style="width:100%;height:100%;object-fit:contain;transform:rotate(-2deg)">
+        </div>
+        <div class="hero-maskot" style="position:absolute;right:24px;bottom:24px;width:60px;height:60px;pointer-events:none">
+          <img src="Asets/WhatsApp Unknown 2026-12-13 at 6.02.50 PM/Maskot2.jpeg" alt="Maskot Kecil RE:CYCLES" style="width:100%;height:100%;object-fit:contain;">
+        </div>
     </div>
   </section>
 
@@ -743,6 +788,22 @@ footer{background:var(--paper)}
       <h2 id="cta-title">Botol di tas? <em>Jadikan saldo.</em></h2>
       <div class="cta-side">
         <p>Daftar sekali, setor kapan saja di tiga mesin kampus.</p>
+        <div class="exchange-options" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px;align-items:center">
+          <div class="exchange-option" style="background:var(--paper-3);border:1px solid var(--hair);border-radius:8px;padding:12px;text-align:center;min-height:72px;display:flex;flex-direction:column;justify-content:center">
+            <svg width="28" height="28" style="margin:0 auto 6px;filter:drop-shadow(2px 2px 0 var(--ink))" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 13h2v7H7v-2h5v2H5v7h2v-7h5v2h-7v-5h-2v5h-7v-2h-7v-5h-2v-7h-5v-2h-7v-5h-2v-5h-7v-2h-5v-2h-7v-5h-2v-5h-7v-2h-5v-5h-7Zm15-14c-.55 0-1 .22-1.414.586l3 3c.5.5.5 1.3 0 1.8l-3 3c-.5.371-.808.614-1.25.75S18 7.5 18 7v-2Zm-2 8c0 .55-.22 1-.586 1.414l-3 3c-.5.5-1.3.5-1.8 0l-3-3a.995.995 0 0 0-.75-.25H4c-.55 0-1-.22-1.414-.586l-3-3c-.5-.5-.5-1.3 0-1.8s1.3-.5 1.8 0l3 3c.5.5.5 1.3 0 1.8l3-3c.5-.371.808-.614 1.25-.75S6 16.5 6 16v2Z"/>
+            </svg>
+            <p>Uang</p>
+            <small>Ke payment gateway</small>
+          </div>
+          <div class="exchange-option" style="background:var(--paper-3);border:1px solid var(--hair);border-radius:8px;padding:12px;text-align:center;min-height:72px;display:flex;flex-direction:column;justify-content:center">
+            <svg width="28" height="28" style="margin:0 auto 6px;filter:drop-shadow(2px 2px 0 var(--ink))" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 7h2v4h-2V7zm-3 4h2v12h-2v-4H9v-4h2V7zm3.5-3c0 .83-.67 1.5-1.5 1.5S14 6.17 14 5.33 13.33 4 12.5 4 11 4.67 11 5.5s.67.67.67 1.5zm-7.5 9c0 .83-.67 1.5-1.5 1.5S5 6.17 5 5.33 5.67 4 6.5 4s1.5.67 1.5 1.5.67.67.67 1.5zm3 8h2v2h-2V20zM5 12h2v2H5V12zm4 4h12v2H5v-2zm0 4h2v8H5v-2zm7.5-3c0 .83-.67 1.5-1.5 1.5S5 6.17 5 5.33 5.67 4 6.5 4s1.5.67 1.5 1.5.67.67.67 1.5zm3 8h2v2h-2V20z"/>
+            </svg>
+            <p>Merchant</p>
+            <small>Tukar poin → tumbler</small>
+          </div>
+        </div>
         <a class="btn btn-amber" href="#daftar">Mulai dengan NPM <span class="arr" aria-hidden="true">→</span></a>
         <p style="margin-top:14px"><a href="login.html" style="color:var(--paper);text-decoration:underline">Sudah punya akun? Masuk</a></p>
       </div>

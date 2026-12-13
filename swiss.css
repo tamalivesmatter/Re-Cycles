@@ -1,18 +1,19 @@
 /* Swiss transaction layer: same palette as the landing page, quieter surfaces.
    Numbers are tabular, status never relies on colour alone, no scroll motion. */
 :root{
-  --paper:#f2edde;
-  --paper-2:#e7dfc9;
-  --paper-3:#fbf8ee;
-  --ink:#101811;
-  --ink-2:#2f3d32;
-  --muted:#576455;
-  --green:#0d5a38;
-  --green-2:#178a52;
-  --amber:#f2b41d;
+  --paper:#f0eae8;
+  --paper-2:#e0d8c7;
+  --paper-3:#f0e8e0;
+  --ink:#2a2914;
+  --ink-2:#3a3928;
+  --muted:#6a6858;
+  --green:#576238;
+  --green-2:#7a8a5a;
+  --amber:#ffda5f;
+  --amber-on-dark:#ffcc4d;
   --red:#9c2a1d;
-  --hair:rgba(16,24,17,.22);
-  --hair-soft:rgba(16,24,17,.12);
+  --hair:rgba(42,41,20,.22);
+  --hair-soft:rgba(42,41,20,.12);
   --sans:"Space Grotesk",system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   color-scheme:light;
@@ -486,6 +487,12 @@ dialog::backdrop{background:rgba(16,24,17,.5)}
   .dialog-body{padding:18px}
   .dialog-head,.dialog-actions{padding-inline:18px}
 }
-@media (prefers-reduced-motion:reduce){
+/* Burger menu: tampil di mobile */
+.burger{display:inline-block;padding:8px;border:none;background:none;cursor:pointer}
+.burger svg{width:24px;height:24px}
+.nav-links{position:absolute;top:66px;left:0;right:0;background:var(--paper);border-top:1px solid var(--hair);padding:16px;transform:translateY(-100%);opacity:0;transition:opacity .3s}
+.nav-links.open{transform:translateY(0);opacity:1}
+@media (max-width:980px){.nav-links{display:none}}
+@media (max-width:520px){.nav .btn{padding:8px 10px;font-size:.72rem;min-height:44px;gap:6px}.nav{gap:10px}}
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
