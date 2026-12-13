@@ -86,7 +86,18 @@ header{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:va
 }
 .nav-links a:hover{border-color:var(--ink);background:var(--paper-3)}
 .nav .btn{min-height:44px;padding:10px 16px;font-size:.9rem;flex:none;white-space:nowrap}
-@media (max-width:980px){.nav-links{display:none}}
+.burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:2px solid var(--ink);background:var(--paper-3);cursor:pointer}
+.burger svg{width:24px;height:24px}
+@media (max-width:980px){
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;background:var(--paper);
+    border-top:var(--line);border-bottom:var(--line);padding:8px 24px 16px;
+    flex-direction:column;align-items:stretch;gap:0;display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{min-height:48px;border-bottom:1px solid var(--hair)}
+  .burger{display:flex}
+}
 @media (max-width:520px){.nav .btn{padding:8px 10px;font-size:.72rem;min-height:44px;gap:6px}.nav{gap:10px}}
 
 .ticker{border-bottom:var(--line);background:var(--green);color:var(--paper);overflow:hidden}
@@ -372,8 +383,8 @@ footer{background:var(--paper)}
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#atas">RE:CYCLES <span class="dot" aria-hidden="true"></span></a>
-    <nav class="nav-links" aria-label="Navigasi utama">
+    <a class="logo" href="#atas" aria-label="RE:CYCLES"><img src="assets/logo.webp" alt="RE:CYCLES" style="display:block;height:40px;width:auto"></a>
+    <nav class="nav-links" id="navMenu" aria-label="Navigasi utama">
       <a href="#dampak">Dampak</a>
       <a href="#kalkulator">Kalkulator</a>
       <a href="#cara">Cara kerja</a>
@@ -382,25 +393,10 @@ footer{background:var(--paper)}
       <a href="#faq">FAQ</a>
       <a href="login.html">Masuk</a>
     </nav>
-    <!-- Burger menu: sampah → uang -->
-<button class="burger" aria-label="Menu" aria-expanded="false" style="display:none;padding:8px;border:none;background:none;cursor:pointer">
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="width:24px;height:24px">
-    <path d="M3 6h18M3 12h18M3 18h18"/>
-  </svg>
-</button>
-
-<!-- Nav links mobile -->
-<nav class="nav-links" aria-label="Navigasi utama" style="position:absolute;top:66px;left:0;right:0;background:var(--paper);border-top:1px solid var(--hair);padding:16px;transform:translateY(-100%);opacity:0;transition:opacity .3s">
-  <a href="#dampak">Dampak</a>
-  <a href="#kalkulator">Kalkulator</a>
-  <a href="#cara">Cara kerja</a>
-  <a href="#tarik">Tarik saldo</a>
-  <a href="#mesin">Mesin</a>
-  <a href="#faq">FAQ</a>
-  <a href="login.html">Masuk</a>
-</nav>
-
-<script>document.querySelector('.burger').addEventListener('click', () => { const nav = document.querySelector('.nav-links'); nav.style.transform = 'translateY(0)'; nav.style.opacity = '1'; });</script>
+    <a class="btn btn-primary" href="#daftar">Daftar dengan NPM <span class="arr" aria-hidden="true">→</span></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
   </div>
 </header>
 
@@ -428,8 +424,7 @@ footer{background:var(--paper)}
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <a class="logo" href="index.html" aria-label="RE:CYCLES">
-          <img src="Asets/WhatsApp Unknown 2026-12-13 at 6.02.50 PM/Logoweb.webp" alt="RE:CYCLES" width="48" height="48" style="display:block;">
-          <span class="dot" aria-hidden="true"></span>
+          <img src="assets/logo.webp" alt="RE:CYCLES" style="display:block;height:64px;width:auto;">
         </a>
         <p class="kicker">Program daur ulang kampus — UN PGRI Kediri</p>
         <h1>Botol bekas.<br>Jadi <span class="mark">saldo.</span></h1>
@@ -499,10 +494,10 @@ footer{background:var(--paper)}
 
         <!-- Maskot: 1 besar kiri, 1 kecil kanan -->
         <div class="hero-maskot" style="position:absolute;left:24px;top:200px;width:120px;height:120px;pointer-events:none">
-          <img src="Asets/WhatsApp Unknown 2026-12-13 at 6.02.50 PM/Maskot1.webp" alt="Maskot RE:CYCLES" style="width:100%;height:100%;object-fit:contain;transform:rotate(-2deg)">
+          <img src="assets/maskot-1.webp" alt="Maskot RE:CYCLES" style="width:100%;height:100%;object-fit:contain;transform:rotate(-2deg)">
         </div>
         <div class="hero-maskot" style="position:absolute;right:24px;bottom:24px;width:60px;height:60px;pointer-events:none">
-          <img src="Asets/WhatsApp Unknown 2026-12-13 at 6.02.50 PM/Maskot2.webp" alt="Maskot Kecil RE:CYCLES" style="width:100%;height:100%;object-fit:contain;">
+          <img src="assets/maskot-2.webp" alt="Maskot Kecil RE:CYCLES" style="width:100%;height:100%;object-fit:contain;">
         </div>
     </div>
   </section>
@@ -815,7 +810,7 @@ footer{background:var(--paper)}
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="#atas">RE:CYCLES <span class="dot" aria-hidden="true"></span></a>
+        <a class="logo" href="#atas" aria-label="RE:CYCLES"><img src="assets/logo.webp" alt="RE:CYCLES" style="display:block;height:40px;width:auto"></a>
         <p>Program daur ulang botol plastik untuk mahasiswa Universitas Nusantara PGRI Kediri.</p>
       </div>
       <div class="col">
@@ -1164,6 +1159,20 @@ footer{background:var(--paper)}
   } else {
     init();
   }
+})();
+</script>
+<script>
+(function(){
+  var btn = document.querySelector('.burger');
+  var nav = document.getElementById('navMenu');
+  if(!btn || !nav) return;
+  btn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
+  });
 })();
 </script>
 </body>
