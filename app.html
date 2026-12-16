@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard — RE:CYCLES</title>
-<meta name="description" content="Dashboard RE:CYCLES: saldo, poin, riwayat setoran, dan penarikan ke DANA, GoPay, atau bank.">
+<meta name="description" content="Dashboard RE:CYCLES: saldo, poin, riwayat setoran, penarikan ke DANA, GoPay, atau bank, dan tukar poin dengan reward.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d5a38'/%3E%3Ctext x='16' y='24' font-family='Arial Black,sans-serif' font-size='20' text-anchor='middle' fill='%23f2b41d'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,7 @@
     <nav class="tabs" aria-label="Navigasi akun">
       <button class="tab" type="button" data-view="dashboard" aria-current="page">Ringkasan</button>
       <button class="tab" type="button" data-view="history">Riwayat</button>
-      <button class="tab" type="button" data-view="withdraw">Tarik saldo</button>
+      <button class="tab" type="button" data-view="withdraw">Penarikan</button>
     </nav>
 
     <div class="user-area">
@@ -57,7 +57,7 @@
 <script>document.getElementById("balance").addEventListener("click", () => { if(!window.gsap) return; gsap.fromTo("#balance", {scale:1, x:0, y:0, rotation:0}, {duration:.3, scale:1.1, y:-8, x:-8, rotation:2, background:"var(--amber)", color:"var(--ink)", boxShadow:"5px 5px 0 var(--ink)", onComplete(){ gsap.to("#balance", {duration:.5, scale:1, x:0, y:0, rotation:0, background:"rgba(0,0,0,0)", color:"var(--ink)", boxShadow:"none", clearProps:"background,color,boxShadow,transform"}); }});});</script>
           <p class="balance-sub"><b id="points">189 poin</b> · setara <span id="bottles">189</span> botol plastik</p>
           <div class="balance-actions">
-            <button class="btn btn-primary" type="button" data-go="withdraw">Tarik saldo</button>
+            <button class="btn btn-primary" type="button" data-go="withdraw">Penarikan</button>
             <button class="btn" type="button" data-go="history">Lihat riwayat</button>
           </div>
           <p class="balance-foot">Minimal tarik Rp20.000 · tanpa biaya admin</p>
@@ -66,8 +66,8 @@
         <div class="quick" aria-label="Aksi cepat">
           <button class="quick-item" type="button" data-go="withdraw">
             <span class="k">01</span>
-            <span class="t">Tarik saldo</span>
-            <span class="s">DANA, GoPay, atau bank</span>
+            <span class="t">Penarikan</span>
+            <span class="s">Tarik saldo atau tukar reward</span>
           </button>
           <button class="quick-item" type="button" data-go="history">
             <span class="k">02</span>
@@ -155,12 +155,18 @@
   <section class="view" id="view-withdraw" aria-labelledby="withdraw-title" hidden>
     <div class="page-head">
       <div>
-        <p class="eyebrow">Penarikan saldo</p>
-        <h1 id="withdraw-title">Tarik saldo</h1>
-        <p>Pilih nominal dan metode. Dana dikirim maksimal 1×24 jam kerja.</p>
+        <p class="eyebrow">Penarikan</p>
+        <h1 id="withdraw-title">Penarikan</h1>
+        <p>Tarik saldo ke dompet digital atau bank, atau tukar poin dengan reward.</p>
       </div>
     </div>
 
+    <div class="seg" role="tablist" aria-label="Jenis penarikan">
+      <button class="seg-btn is-active" type="button" role="tab" id="tabCash" aria-selected="true" aria-controls="panelCash" data-pen="cash">Tarik Saldo</button>
+      <button class="seg-btn" type="button" role="tab" id="tabReward" aria-selected="false" aria-controls="panelReward" data-pen="reward">Tukar Reward</button>
+    </div>
+
+    <div id="panelCash" role="tabpanel" aria-labelledby="tabCash">
     <div class="withdraw-grid">
       <form class="card form-stack" id="withdrawForm" novalidate>
         <div class="field">
@@ -239,6 +245,38 @@
         <p class="summary-note">Minimal Rp20.000. Saldo di bawah batas tetap tersimpan. Penarikan diproses maksimal 1×24 jam kerja.</p>
       </aside>
     </div>
+    </div><!-- /panelCash -->
+
+    <div id="panelReward" role="tabpanel" aria-labelledby="tabReward" hidden>
+      <div class="withdraw-grid">
+        <form class="card form-stack" id="rewardForm" novalidate>
+          <div class="field">
+            <p class="eyebrow">Penukaran reward</p>
+            <h2 style="margin:6px 0 4px">Tumbler RE:CYCLES</h2>
+            <p class="hint">Tumbler edisi kampus. Tukar poin kamu, tanpa mengurangi saldo.</p>
+          </div>
+          <div class="reward-list">
+            <div class="reward-row"><span>Poin kamu</span><b class="num" id="rewardPoints">189 poin</b></div>
+            <div class="reward-row"><span>Biaya penukaran</span><b class="num">500 poin</b></div>
+            <div class="reward-row"><span>Setara saldo</span><b class="num">Rp 20.000</b></div>
+          </div>
+          <p class="error" id="rewardError" role="alert"></p>
+          <button class="btn btn-primary btn-block" type="submit" id="redeemBtn">Tukar 500 poin</button>
+          <p class="notice">Khusus mahasiswa aktif. Reward diklaim di helpdesk kampus maksimal 1×24 jam kerja setelah penukaran.</p>
+        </form>
+
+        <aside class="card summary-card" aria-labelledby="rewardInfoTitle">
+          <div class="card-head"><h2 id="rewardInfoTitle">Reward</h2></div>
+          <div class="reward-badge" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M3 2l2.01 18.23C5.13 21.23 5.97 22 7 22h10c1.03 0 1.87-.77 1.99-1.77L21 2H3zm9 17c-1.66 0-3-1.34-3-3 0-2 3-5.4 3-5.4s3 3.4 3 5.4c0 1.66-1.34 3-3 3zm6.33-11H5.67l-.44-4h13.53l-.43 4z"/></svg>
+          </div>
+          <div class="summary-row"><span>Tumbler</span><span>1 buah</span></div>
+          <div class="summary-row"><span>Poin</span><span class="num">500</span></div>
+          <div class="summary-row total"><span>Setara saldo</span><span class="num">Rp 20.000</span></div>
+          <p class="summary-note">Minimal 500 poin untuk menukar tumbler. 500 poin setara saldo Rp20.000. Poin dan saldo terpisah: penukaran hanya memotong poin.</p>
+        </aside>
+      </div>
+    </div><!-- /panelReward -->
   </section>
 </main>
 
@@ -280,8 +318,8 @@
       <div class="success-mark" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 26 26"><path d="M6 13.5l4.5 4.5L20 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <h2>Dana sedang diproses</h2>
-      <p>Saldo sudah dipotong. Dana masuk maksimal 1×24 jam kerja.</p>
+      <h2 id="successHeading">Dana sedang diproses</h2>
+      <p id="successDesc">Saldo sudah dipotong. Dana masuk maksimal 1×24 jam kerja.</p>
       <div class="receipt">
         <div class="receipt-row"><span>Jumlah</span><span id="successAmount">Rp0</span></div>
         <div class="receipt-row"><span>Metode</span><span id="successMethod">DANA</span></div>
@@ -306,6 +344,8 @@
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[ch]));
   const digits = value => String(value).replace(/\D/g, "");
+  const REWARD_COST = 500;
+  const REWARD_VALUE = 20000;
 
   const store = {
     get(key, fallback){
@@ -368,13 +408,17 @@
   }
 
   function txRow(tx){
-    const incoming = tx.amount >= 0;
+    const isReward = typeof tx.points === "number" && tx.points > 0;
+    const incoming = !isReward && tx.amount >= 0;
+    const amountText = isReward
+      ? "−" + fmt.format(tx.points) + " poin"
+      : (incoming ? "+" : "−") + rp(Math.abs(tx.amount));
     return '<li class="tx-row">' +
       '<span class="tx-ic ' + (incoming ? "in" : "out") + '" aria-hidden="true">' + (incoming ? "+" : "−") + '</span>' +
       '<div><p class="tx-title">' + esc(tx.title) + '</p>' +
       '<p class="tx-meta">' + esc(tx.detail) + ' · ' + esc(formatDate(tx.date)) + '</p></div>' +
       '<div class="tx-right"><span class="tx-amount ' + (incoming ? "in" : "") + '">' +
-      (incoming ? "+" : "−") + rp(Math.abs(tx.amount)) + '</span>' +
+      amountText + '</span>' +
       '<span class="status ' + statusClass(tx.status) + '">' + esc(tx.status) + '</span></div></li>';
   }
 
@@ -392,6 +436,8 @@
     document.getElementById("availableHint").textContent = rp(state.balance);
     document.getElementById("impactBottles").textContent = fmt.format(state.points);
     document.getElementById("impactKg").textContent = (state.points * 0.025).toFixed(1).replace(".", ",") + " kg";
+    const rewardPoints = document.getElementById("rewardPoints");
+    if (rewardPoints) rewardPoints.textContent = fmt.format(state.points) + " poin";
   }
 
   function renderRecent(){
@@ -408,8 +454,9 @@
     const list = document.getElementById("historyList");
     const empty = document.getElementById("historyEmpty");
     const rows = state.tx.filter(tx => {
-      if (currentFilter === "in") return tx.amount >= 0;
-      if (currentFilter === "out") return tx.amount < 0;
+      const isReward = typeof tx.points === "number" && tx.points > 0;
+      if (currentFilter === "in") return !isReward && tx.amount >= 0;
+      if (currentFilter === "out") return isReward || tx.amount < 0;
       return true;
     });
     list.innerHTML = rows.map(txRow).join("");
@@ -452,6 +499,23 @@
     button.addEventListener("click", () => showView(button.dataset.go));
   });
 
+  /* Penarikan: switch tarik saldo / tukar reward */
+  const penButtons = Array.from(document.querySelectorAll(".seg-btn"));
+  const panelCash = document.getElementById("panelCash");
+  const panelReward = document.getElementById("panelReward");
+  function showPen(kind){
+    penButtons.forEach(button => {
+      const on = button.dataset.pen === kind;
+      button.classList.toggle("is-active", on);
+      button.setAttribute("aria-selected", String(on));
+    });
+    panelCash.hidden = kind !== "cash";
+    panelReward.hidden = kind !== "reward";
+  }
+  penButtons.forEach(button => {
+    button.addEventListener("click", () => showPen(button.dataset.pen));
+  });
+
   /* Filters */
   document.querySelectorAll(".filter").forEach(button => {
     button.addEventListener("click", () => {
@@ -474,6 +538,8 @@
   const holderError = document.getElementById("holderError");
   const methodError = document.getElementById("methodError");
   const form = document.getElementById("withdrawForm");
+  const rewardForm = document.getElementById("rewardForm");
+  const rewardError = document.getElementById("rewardError");
 
   function currentMethod(){
     const checked = document.querySelector('input[name="method"]:checked');
@@ -629,6 +695,15 @@
   let processed = false;
 
   function fillConfirm(data){
+    if (data.type === "reward") {
+      document.getElementById("confirmTitle").textContent = "Konfirmasi penukaran";
+      document.getElementById("confirmAmount").textContent = fmt.format(data.points) + " poin";
+      document.getElementById("confirmMethod").textContent = "Tumbler";
+      document.getElementById("confirmAccount").textContent = "Klaim di helpdesk kampus";
+      document.getElementById("confirmTotal").textContent = rp(data.value);
+      return;
+    }
+    document.getElementById("confirmTitle").textContent = "Konfirmasi penarikan";
     document.getElementById("confirmAmount").textContent = rp(data.amount);
     document.getElementById("confirmTotal").textContent = rp(data.amount);
     document.getElementById("confirmMethod").textContent = data.methodLabel;
@@ -642,6 +717,24 @@
     if (!data) return;
     pending = data;
     fillConfirm(data);
+    confirmPane.hidden = false;
+    successPane.hidden = true;
+    dialog.setAttribute("aria-labelledby", "confirmTitle");
+    dialog.showModal();
+    confirmBtn.focus();
+  });
+
+  rewardForm.addEventListener("submit", event => {
+    event.preventDefault();
+    rewardError.textContent = "";
+    if (state.points < REWARD_COST) {
+      const short = REWARD_COST - state.points;
+      rewardError.textContent = "Poin kamu " + fmt.format(state.points) +
+        ", kurang " + fmt.format(short) + " poin untuk menukar tumbler.";
+      return;
+    }
+    pending = { type: "reward", points: REWARD_COST, value: REWARD_VALUE };
+    fillConfirm(pending);
     confirmPane.hidden = false;
     successPane.hidden = true;
     dialog.setAttribute("aria-labelledby", "confirmTitle");
@@ -663,24 +756,54 @@
       const id = "RC-" + String(now.getMonth() + 1).padStart(2, "0") +
         String(now.getDate()).padStart(2, "0") + "-" +
         String(Math.floor(Math.random() * 9000) + 1000);
-      const tx = {
-        id,
-        title: "Tarik saldo",
-        detail: pending.methodLabel + " · " + maskAccount(pending.account),
-        date: now.toISOString(),
-        amount: -pending.amount,
-        status: "Diproses"
-      };
+      const isReward = pending.type === "reward";
+      let tx;
 
-      state.balance -= pending.amount;
+      if (isReward) {
+        tx = {
+          id,
+          title: "Tukar reward",
+          detail: "Tumbler · " + fmt.format(pending.points) + " poin · setara " + rp(pending.value),
+          date: now.toISOString(),
+          amount: 0,
+          points: pending.points,
+          status: "Diproses"
+        };
+        state.points -= pending.points;
+      } else {
+        tx = {
+          id,
+          title: "Tarik saldo",
+          detail: pending.methodLabel + " · " + maskAccount(pending.account),
+          date: now.toISOString(),
+          amount: -pending.amount,
+          status: "Diproses"
+        };
+        state.balance -= pending.amount;
+      }
+
       state.tx.unshift(tx);
       persist();
       renderAll();
 
-      document.getElementById("successAmount").textContent = rp(pending.amount);
-      document.getElementById("successMethod").textContent = pending.methodLabel;
-      document.getElementById("successAccount").textContent =
-        pending.methodLabel + " · " + maskAccount(pending.account) + " a.n. " + pending.holder;
+      if (isReward) {
+        document.getElementById("successTitle").textContent = "Penukaran diproses";
+        document.getElementById("successHeading").textContent = "Penukaran diproses";
+        document.getElementById("successDesc").textContent =
+          "Poin sudah dipotong. Klaim tumbler di helpdesk kampus maksimal 1×24 jam kerja.";
+        document.getElementById("successAmount").textContent = fmt.format(pending.points) + " poin";
+        document.getElementById("successMethod").textContent = "Tumbler";
+        document.getElementById("successAccount").textContent = "Klaim di helpdesk kampus";
+      } else {
+        document.getElementById("successTitle").textContent = "Penarikan diproses";
+        document.getElementById("successHeading").textContent = "Dana sedang diproses";
+        document.getElementById("successDesc").textContent =
+          "Saldo sudah dipotong. Dana masuk maksimal 1×24 jam kerja.";
+        document.getElementById("successAmount").textContent = rp(pending.amount);
+        document.getElementById("successMethod").textContent = pending.methodLabel;
+        document.getElementById("successAccount").textContent =
+          pending.methodLabel + " · " + maskAccount(pending.account) + " a.n. " + pending.holder;
+      }
       document.getElementById("successId").textContent = id;
       document.getElementById("successTime").textContent = formatDate(tx.date);
 
@@ -709,6 +832,8 @@
   dialog.addEventListener("close", () => {
     if (processed) {
       form.reset();
+      rewardForm.reset();
+      rewardError.textContent = "";
       pending = null;
       processed = false;
       updateMethodUI();
